@@ -6,8 +6,8 @@
 #ifdef OBD_EMULATOR
 
 namespace {
-constexpr uint32_t OBD_REQUEST_ID = 0x7DF;    // функціональний запит до всіх ЕБУ
-constexpr uint32_t OBD_RESPONSE_ID = 0x7E8;   // відповідь двигуна
+constexpr uint32_t OBD_REQUEST_ID = 0x7DF;
+constexpr uint32_t OBD_RESPONSE_ID = 0x7E8;
 constexpr uint32_t RESPONSE_TIMEOUT_MS = 200;
 }
 
@@ -15,7 +15,7 @@ void OBDII::begin() {
     can_.start();
 }
 
-void OBDII::connect() {}   // програмне авто "підключене" завжди
+void OBDII::connect() {}
 
 void OBDII::init() {}
 
@@ -23,7 +23,6 @@ bool OBDII::connected() const {
     return true;
 }
 
-// Режим 01 через CAN: запит 02 01 PID, відповідь 0x7E8: LEN 41 PID A B ...
 bool OBDII::readBytes(const char *pid, uint8_t *out, int count) {
     const auto pidByte = static_cast<uint8_t>(strtol(pid, nullptr, 16));
     CanFrame frame;
@@ -58,7 +57,7 @@ bool OBDII::readBytes(const char *pid, uint8_t *out, int count) {
     return false;
 }
 
-#else  // ELM327 через Bluetooth
+#else
 
 void OBDII::begin() {
     bt_.begin("ESP32-SPP", true);

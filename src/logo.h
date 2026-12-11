@@ -1,7 +1,6 @@
 #pragma once
 #include <Arduino.h>
 
-// Infiniti logo 96x50, XBM (U8g2 drawXBMP)
 constexpr int LOGO_W = 96;
 constexpr int LOGO_H = 50;
 static const unsigned char logo_bits[] PROGMEM = {

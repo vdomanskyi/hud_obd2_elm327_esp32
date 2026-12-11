@@ -42,19 +42,16 @@ void U8g2Screen::drawTurnSignals(const DisplayData &data) {
     }
 }
 
-// Стрілка рядками пікселів, а не drawTriangle: U8g2 заповнює трикутник несиметрично,
-// і віддзеркалена копія виходила на піксель тоншою. Так лівий і правий — точні дзеркала.
-// tipX — вістря; dir = +1 стрілка вліво (тіло праворуч від вістря), -1 — вправо.
 void U8g2Screen::drawArrow(int tipX, int dir) {
     constexpr int CENTER_Y = 7;
-    constexpr int HEAD_HALF_H = 4;   // вістря: висота 9 px (y 3..11)
-    constexpr int HEAD_LEN = 9;      // вістря: довжина від кінчика до основи
-    constexpr int SHAFT_HALF_H = 1;  // древко: товщина 3 px (y 6..8)
-    constexpr int SHAFT_END = 15;    // древко: до 15 px від кінчика
+    constexpr int HEAD_HALF_H = 4;
+    constexpr int HEAD_LEN = 9;
+    constexpr int SHAFT_HALF_H = 1;
+    constexpr int SHAFT_END = 15;
 
     for (int dy = -HEAD_HALF_H; dy <= HEAD_HALF_H; dy++) {
         const int a = dy < 0 ? -dy : dy;
-        const int from = (a * HEAD_LEN + HEAD_HALF_H / 2) / HEAD_HALF_H;   // скіс вістря, з округленням
+        const int from = (a * HEAD_LEN + HEAD_HALF_H / 2) / HEAD_HALF_H;
         const int to = a <= SHAFT_HALF_H ? SHAFT_END : HEAD_LEN;
         const int len = to - from + 1;
         const int x = dir > 0 ? tipX + from : tipX - to;
