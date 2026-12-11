@@ -1,7 +1,8 @@
 #include <Arduino.h>
-#include "OBDII.h"
-#include "screen.h"
-#include "turn_signals.h"
+#include "obd/ELM327.h"
+#include "display/screen.h"
+#include "transport/transport.h"
+#include "input/turn_signals.h"
 
 constexpr uint32_t SPLASH_MS = 2000;
 constexpr uint32_t FRAME_MS = 50;
@@ -9,7 +10,7 @@ constexpr uint32_t FRAME_MS = 50;
 constexpr uint8_t LEFT_TURN_PIN = 32;
 constexpr uint8_t RIGHT_TURN_PIN = 33;
 
-OBDII obd2;
+ELM327 obd2(createTransport());
 QueueHandle_t displayQueue;
 TurnSignals turnSignals(LEFT_TURN_PIN, RIGHT_TURN_PIN);
 
@@ -19,7 +20,10 @@ void OBDIITask(void * /*unused*/) {
         xQueueOverwrite(displayQueue, &data);
 
         obd2.connect();
-        obd2.init();
+        if (!obd2.init()) {
+            vTaskDelay(pdMS_TO_TICKS(1000));
+            continue;
+        }
 
         while (obd2.connected()) {
             int value = 0;
@@ -29,7 +33,7 @@ void OBDIITask(void * /*unused*/) {
             data.rpm = obd2.readRpm(value) ? value : NO_DATA;
             xQueueOverwrite(displayQueue, &data);
 
-            vTaskDelay(pdMS_TO_TICKS(OBDII::POLL_PERIOD_MS));
+            vTaskDelay(pdMS_TO_TICKS(ELM327::POLL_PERIOD_MS));
         }
     }
 }

@@ -1,6 +1,6 @@
-#include "screen.h"
+#include "display/screen.h"
 
-#include "u8g2_screen.h"
+#include "display/u8g2_screen.h"
 
 #define SCREEN_ROTATION U8G2_MIRROR
 

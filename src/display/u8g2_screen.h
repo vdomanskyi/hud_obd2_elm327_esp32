@@ -2,7 +2,7 @@
 
 #include <U8g2lib.h>
 
-#include "screen.h"
+#include "display/screen.h"
 
 class U8g2Screen : public Screen {
 public:

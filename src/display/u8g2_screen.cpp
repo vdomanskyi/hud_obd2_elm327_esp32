@@ -1,5 +1,5 @@
-#include "u8g2_screen.h"
-#include "logo.h"
+#include "display/u8g2_screen.h"
+#include "display/logo.h"
 
 #include <array>
 #include <cstdio>
