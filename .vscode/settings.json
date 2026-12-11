@@ -1,0 +1,11 @@
+{
+  "cmake.configureOnOpen": false,
+  "cmake.configureOnEdit": false,
+  "cmake.automaticReconfigure": false,
+  "cmake.options.statusBarVisibility": "hidden",
+
+  // IntelliSense від Microsoft C/C++: PlatformIO сам налаштовує його через c_cpp_properties.json
+  "C_Cpp.intelliSenseEngine": "default",
+  // clangd у цьому проєкті вимкнено, щоб не конфліктував
+  "clangd.enable": false
+}
