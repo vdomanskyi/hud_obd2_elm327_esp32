@@ -1,7 +1,14 @@
 #pragma once
 
 #include <Arduino.h>
+
+// OBD_EMULATOR (середовище wokwi): замість адаптера ELM327 по Bluetooth
+// відповідає програмне авто CanEmulator з lib/can_emulator
+#ifdef OBD_EMULATOR
+#include "can_emulator.h"
+#else
 #include <BluetoothSerial.h>
+#endif
 
 class OBDII {
 public:
@@ -20,8 +27,13 @@ private:
     static constexpr uint32_t SCAN_PERIOD_MS = 3000;
     static constexpr uint32_t SCAN_TIME_MS = 2500;
 
-    String query(const char *cmd, uint32_t timeoutMs = 1000);
     bool readBytes(const char *pid, uint8_t *out, int count);
 
+#ifdef OBD_EMULATOR
+    CanEmulator can_;
+#else
+    String query(const char *cmd, uint32_t timeoutMs = 1000);
+
     BluetoothSerial bt_;
+#endif
 };

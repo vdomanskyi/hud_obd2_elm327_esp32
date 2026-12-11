@@ -17,6 +17,7 @@ private:
 
     void drawCentered(const char *text, int y);
     void drawTurnSignals(const DisplayData &data);
+    void drawArrow(int tipX, int dir);
     void drawRpm(const DisplayData &data);
     void drawSpeed(const DisplayData &data);
 
