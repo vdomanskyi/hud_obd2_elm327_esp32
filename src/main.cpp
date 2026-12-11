@@ -1,56 +1,68 @@
 #include <Arduino.h>
-#include "BluetoothSerial.h"
+#include "OBDII.h"
+#include "screen.h"
+#include "turn_signals.h"
 
-BluetoothSerial SerialBT;
+constexpr uint32_t SPLASH_MS = 2000;
+constexpr uint32_t FRAME_MS = 50;
 
-constexpr const char* OBD_DEVICE_NAME = "OBDII";
-constexpr const uint32_t SCAN_PERIOD_MS = 3000;
-constexpr const uint32_t SCAN_TIME_MS = 2500;
+constexpr uint8_t LEFT_TURN_PIN = 32;
+constexpr uint8_t RIGHT_TURN_PIN = 33;
 
-void connectToOBD2() {
-    bool tryConnecting = true;
-    uint32_t lastScan = 0;
+OBDII obd2;
+QueueHandle_t displayQueue;
+TurnSignals turnSignals(LEFT_TURN_PIN, RIGHT_TURN_PIN);
 
-    while (tryConnecting) {
-        if (lastScan == 0 || millis() - lastScan >= SCAN_PERIOD_MS) {
-            lastScan = millis();
+void OBDIITask(void * /*unused*/) {
+    while (true) {
+        DisplayData data{false, NO_DATA, NO_DATA, false, false};
+        xQueueOverwrite(displayQueue, &data);
 
-            auto devices = SerialBT.discover(SCAN_TIME_MS);
+        obd2.connect();
+        obd2.init();
 
-            auto it = std::find(devices.begin(), devices.end(), [](const BluetoothSerial::DiscoveryResult device_name) {
-                return device_name.name.indexOf(OBD_DEVICE_NAME) >= 0;
-            });
+        while (obd2.connected()) {
+            int value = 0;
 
-            if (it != devices.end()) {
-                SerialBT.setPin("0000");
-                SerialBT.connect(it->address);
-                tryConnecting = false;
-            }
+            data.connected = true;
+            data.speed = obd2.readSpeed(value) ? value : NO_DATA;
+            data.rpm = obd2.readRpm(value) ? value : NO_DATA;
+            xQueueOverwrite(displayQueue, &data);
+
+            vTaskDelay(pdMS_TO_TICKS(OBDII::POLL_PERIOD_MS));
         }
     }
 }
 
+void displayTask(void *param) {
+    Screen &scr = *static_cast<Screen *>(param);
 
-void setup()
-{
-    SerialBT.begin("ESP32-SPP");
-    SerialBT.onDisconnect(connectToOBD2);
+    scr.begin();
+    scr.drawSplash();
 
+    vTaskDelay(pdMS_TO_TICKS(SPLASH_MS));
+
+    DisplayData data{false, NO_DATA, NO_DATA, false, false};
+
+    while (true) {
+        xQueueReceive(displayQueue, &data, pdMS_TO_TICKS(FRAME_MS));
+        data.leftTurn = turnSignals.left();
+        data.rightTurn = turnSignals.right();
+
+        scr.draw(data);
+    }
 }
 
-void loop()
-{
-    static uint32_t lastScan = 0;
+void setup() {
+    displayQueue = xQueueCreate(1, sizeof(DisplayData));
 
-    if (lastScan == 0 || millis() - lastScan >= SCAN_PERIOD_MS) {
-        lastScan = millis();
-        // scanDevices();   // блокує ~2.5 с
-    }
+    obd2.begin();
+    turnSignals.begin();
 
-    // while (SerialBT.available()) {
-    //     const int c = SerialBT.read();
+    xTaskCreatePinnedToCore(OBDIITask, "OBDIITask", 8192, nullptr, 1, nullptr, 1);
+    xTaskCreatePinnedToCore(displayTask, "displayTask", 4096, &createScreen(), 1, nullptr, 1);
+}
 
-    //     Serial.write(c);
-    //     SerialBT.write(c);
-    // }
+void loop() {
+    vTaskDelay(pdMS_TO_TICKS(1000));
 }

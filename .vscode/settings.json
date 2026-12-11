@@ -6,6 +6,18 @@
 
   // IntelliSense від Microsoft C/C++: PlatformIO сам налаштовує його через c_cpp_properties.json
   "C_Cpp.intelliSenseEngine": "default",
+  // Режим GCC (32-біт) для xtensa: інакше на macOS IntelliSense бере clang-режим,
+  // визначає __APPLE__, і esp_attr.h тягне <mach-o/getsect.h>
+  "C_Cpp.default.intelliSenseMode": "gcc-x86",
+  "C_Cpp.default.forcedInclude": ["${workspaceFolder}/.vscode/intellisense_fix.h"],
   // clangd у цьому проєкті вимкнено, щоб не конфліктував
-  "clangd.enable": false
+  "clangd.enable": false,
+
+  // Провідник: foo.h показується як підфайл foo.cpp (згорнуто за замовчуванням)
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "*.cpp": "${capture}.h, ${capture}.hpp",
+    "*.c": "${capture}.h"
+  }
 }
