@@ -1,5 +1,5 @@
 #include <Arduino.h>
-#include "obd/ELM327.h"
+#include "elm327/ELM327.h"
 #include "display/screen.h"
 #include "transport/transport.h"
 #include "input/turn_signals.h"
@@ -10,7 +10,7 @@ constexpr uint32_t FRAME_MS = 50;
 constexpr uint8_t LEFT_TURN_PIN = 32;
 constexpr uint8_t RIGHT_TURN_PIN = 33;
 
-ELM327 obd2(createTransport());
+ELM327 elm327(createTransport());
 QueueHandle_t displayQueue;
 TurnSignals turnSignals(LEFT_TURN_PIN, RIGHT_TURN_PIN);
 
@@ -18,20 +18,28 @@ void OBDIITask(void * /*unused*/) {
     while (true) {
         DisplayData data{false, NO_DATA, NO_DATA, false, false};
         xQueueOverwrite(displayQueue, &data);
+        turnSignals.setExternal(false, false);
 
-        obd2.connect();
-        if (!obd2.init()) {
+        elm327.connect();
+
+        if (!elm327.init()) {
             vTaskDelay(pdMS_TO_TICKS(1000));
             continue;
         }
 
-        while (obd2.connected()) {
+        while (elm327.connected()) {
             int value = 0;
 
             data.connected = true;
-            data.speed = obd2.readSpeed(value) ? value : NO_DATA;
-            data.rpm = obd2.readRpm(value) ? value : NO_DATA;
+            data.speed = elm327.readSpeed(value) ? value : NO_DATA;
+            data.rpm = elm327.readRpm(value) ? value : NO_DATA;
             xQueueOverwrite(displayQueue, &data);
+
+            bool left = false;
+            bool right = false;
+            if (elm327.readTurnSignals(left, right)) {
+                turnSignals.setExternal(left, right);
+            }
 
             vTaskDelay(pdMS_TO_TICKS(ELM327::POLL_PERIOD_MS));
         }
@@ -50,6 +58,7 @@ void displayTask(void *param) {
 
     while (true) {
         xQueueReceive(displayQueue, &data, pdMS_TO_TICKS(FRAME_MS));
+
         data.leftTurn = turnSignals.left();
         data.rightTurn = turnSignals.right();
 
@@ -60,7 +69,7 @@ void displayTask(void *param) {
 void setup() {
     displayQueue = xQueueCreate(1, sizeof(DisplayData));
 
-    obd2.begin();
+    elm327.begin();
     turnSignals.begin();
 
     xTaskCreatePinnedToCore(OBDIITask, "OBDIITask", 8192, nullptr, 1, nullptr, 1);

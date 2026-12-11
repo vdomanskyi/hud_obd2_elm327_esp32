@@ -1,4 +1,5 @@
-#include "obd/ELM327.h"
+#include "elm327/ELM327.h"
+#include "elm327/command_guard.h"
 
 #include <array>
 
@@ -14,6 +15,7 @@ void ELM327::connect() {
 
 bool ELM327::init() {
     timeouts_ = 0;
+    turnSignalsSupported_ = true;
 
     if (query("ATZ", 2000).isEmpty()) {
         return false;
@@ -55,7 +57,31 @@ bool ELM327::readRpm(int &rpm) {
     return true;
 }
 
+// Тестова команда симулятора (tools/elm327_sim.py), відповідь "TS<L><R>".
+// Справжній ELM327 відповідає "?", і далі до наступного init() не питаємо.
+bool ELM327::readTurnSignals(bool &left, bool &right) {
+    if (!turnSignalsSupported_) {
+        return false;
+    }
+
+    String resp = query("TS");
+    if (!resp.startsWith("TS") || resp.length() < 4) {
+        turnSignalsSupported_ = resp.isEmpty();
+        return false;
+    }
+
+    left = resp[2] == '1';
+    right = resp[3] == '1';
+
+    return true;
+}
+
 String ELM327::query(const char *cmd, uint32_t timeoutMs) {
+    if (!command_guard::isAllowed(cmd)) {
+        log_e("blocked command: %s", cmd);
+        return "";
+    }
+
     Stream &io = transport_.stream();
 
     while (io.available()) {

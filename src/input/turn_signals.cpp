@@ -7,12 +7,17 @@ void TurnSignals::begin() {
     pinMode(right_.pin, activeLow_ ? INPUT_PULLUP : INPUT_PULLDOWN);
 }
 
+void TurnSignals::setExternal(bool left, bool right) {
+    externalLeft_ = left;
+    externalRight_ = right;
+}
+
 bool TurnSignals::left() {
-    return lit(left_);
+    return lit(left_, externalLeft_);
 }
 
 bool TurnSignals::right() {
-    return lit(right_);
+    return lit(right_, externalRight_);
 }
 
 bool TurnSignals::isOn(uint8_t pin) const {
@@ -20,8 +25,8 @@ bool TurnSignals::isOn(uint8_t pin) const {
     return activeLow_ ? !high : high;
 }
 
-bool TurnSignals::lit(Channel &ch) {
-    const bool on = isOn(ch.pin);
+bool TurnSignals::lit(Channel &ch, bool external) {
+    const bool on = isOn(ch.pin) || external;
     const uint32_t now = millis();
 
     if (on && !ch.wasOn) {

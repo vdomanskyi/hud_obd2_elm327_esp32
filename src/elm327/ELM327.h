@@ -18,6 +18,7 @@ public:
 
     bool readSpeed(int &kmh);
     bool readRpm(int &rpm);
+    bool readTurnSignals(bool &left, bool &right);
 
 private:
     static constexpr int MAX_TIMEOUTS = 3;
@@ -28,4 +29,5 @@ private:
 
     Transport &transport_;
     int timeouts_ = 0;
+    bool turnSignalsSupported_ = true;
 };

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 
 class TurnSignals {
@@ -10,6 +11,7 @@ public:
         : left_{leftPin}, right_{rightPin}, activeLow_(activeLow) {}
 
     void begin();
+    void setExternal(bool left, bool right);
 
     bool left();
     bool right();
@@ -22,9 +24,11 @@ private:
     };
 
     bool isOn(uint8_t pin) const;
-    bool lit(Channel &ch);
+    bool lit(Channel &ch, bool external);
 
     Channel left_;
     Channel right_;
     bool activeLow_;
+    std::atomic<bool> externalLeft_{false};
+    std::atomic<bool> externalRight_{false};
 };
