@@ -8,11 +8,11 @@ void TurnSignals::begin() {
 }
 
 bool TurnSignals::left() {
-    return lit(left_);
+    return shouldShow(left_);
 }
 
 bool TurnSignals::right() {
-    return lit(right_);
+    return shouldShow(right_);
 }
 
 bool TurnSignals::isOn(uint8_t pin) const {
@@ -20,13 +20,14 @@ bool TurnSignals::isOn(uint8_t pin) const {
     return activeLow_ ? !high : high;
 }
 
-bool TurnSignals::lit(Channel &ch) {
+bool TurnSignals::shouldShow(Channel &ch) {
     const bool on = isOn(ch.pin);
     const uint32_t now = millis();
 
     if (on && !ch.wasOn) {
-        ch.onSince = now;   // фаза мигання починається з моменту ввімкнення
+        ch.onSince = now;
     }
+
     ch.wasOn = on;
 
     return on && (now - ch.onSince) % (2 * BLINK_MS) < BLINK_MS;
