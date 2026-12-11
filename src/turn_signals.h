@@ -22,7 +22,7 @@ private:
     };
 
     bool isOn(uint8_t pin) const;
-    bool shouldShow(Channel &ch);
+    bool lit(Channel &ch);
 
     Channel left_;
     Channel right_;

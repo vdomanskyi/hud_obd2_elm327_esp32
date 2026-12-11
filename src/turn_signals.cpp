@@ -8,11 +8,11 @@ void TurnSignals::begin() {
 }
 
 bool TurnSignals::left() {
-    return shouldShow(left_);
+    return lit(left_);
 }
 
 bool TurnSignals::right() {
-    return shouldShow(right_);
+    return lit(right_);
 }
 
 bool TurnSignals::isOn(uint8_t pin) const {
@@ -20,7 +20,7 @@ bool TurnSignals::isOn(uint8_t pin) const {
     return activeLow_ ? !high : high;
 }
 
-bool TurnSignals::shouldShow(Channel &ch) {
+bool TurnSignals::lit(Channel &ch) {
     const bool on = isOn(ch.pin);
     const uint32_t now = millis();
 
