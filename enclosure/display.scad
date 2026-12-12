@@ -20,7 +20,7 @@ cover_t = 2;
 rim = 1.2;
 
 screw_len = 12;
-screw_off = 2.0;
+screw_reach = 3.5;
 usb_w = 12.5;
 usb_h = 7;
 usb_x = -16;
@@ -42,11 +42,12 @@ body_w = cav_w + 2 * wall;
 body_d = cav_h + 2 * wall;
 body_h = front_t + glass_t + pcb_t + back_space;
 full_h = body_h + cover_t;
-screw_y = body_d / 2 + screw_off;
+screw_y = body_d / 2 - wall + 0.8 + m3_tap / 2;
 groove_r = (bead_d + hinge_gap) / 2;
 groove_z = full_h - groove_r - 0.8;
 wedge = asin(neck_t / 2 / (bead_d / 2)) + max_tilt + 2;
-groove_y = screw_y + m3_tap / 2 + 0.6 + (groove_r + 0.8) * tan(wedge);
+groove_y = screw_y + screw_reach;
+screw_gap = m3_tap / 2 + 1.2;
 rail_l = groove_y - body_d / 2 + groove_r + 1.0;
 total_d = body_d + rail_l;
 pocket_y0 = -cav_h / 2;
@@ -72,11 +73,12 @@ module housing() {
         translate([0, pocket_y1, body_h + cover_t / 2]) rotate([0, 90, 0]) cylinder(r = snap_r + 0.15, h = cav_w - 8, center = true, $fn = 16);
         translate([usb_x, body_d / 2 - wall - 1, body_h - usb_h / 2 - 0.5]) rotate([-90, 0, 0]) hull()
             for (x = [-1, 1]) translate([x * (usb_w - usb_h) / 2, 0, 0]) cylinder(d = usb_h, h = wall + rail_l + 2);
-        translate([0, groove_y, groove_z]) rotate([0, 90, 0]) {
-            cylinder(r = groove_r, h = body_w + 2, center = true);
-            linear_extrude(body_w + 2, center = true)
-                polygon([[0, 0], [-10 * cos(wedge), 10 * sin(wedge)], [-10, 0], [-10 * cos(wedge), -10 * sin(wedge)]]);
-        }
+        for (seg = [[-body_w / 2 - 1, screw_x - screw_gap], [screw_x + screw_gap, body_w / 2 + 1]])
+            translate([seg[0], groove_y, groove_z]) rotate([0, 90, 0]) {
+                cylinder(r = groove_r, h = seg[1] - seg[0]);
+                linear_extrude(seg[1] - seg[0])
+                    polygon([[0, 0], [-10 * cos(wedge), 10 * sin(wedge)], [-10, 0], [-10 * cos(wedge), -10 * sin(wedge)]]);
+            }
     }
 }
 
@@ -84,18 +86,22 @@ module cover() {
     w = body_w - 2 * rim - 0.4;
     y0 = pocket_y0 + 0.2;
     d = pocket_y1 - pocket_y0 - 0.4;
-    translate([-w / 2, y0, 0]) rounded_box([w, d, cover_t], 2);
-    translate([-(cav_w - 9) / 2, y0 - tongue_l, cover_t]) cube([cav_w - 9, tongue_l + 2, tongue_t]);
-    for (sx = [-1, 1], sy = [-1, 1])
-        translate([sx * (pcb_w / 2 - 3), sy * (pcb_h / 2 - 3), cover_t])
-            cylinder(d = 3, h = back_space);
-    translate([0, y0 + d, cover_t / 2]) rotate([0, 90, 0]) cylinder(r = snap_r, h = cav_w - 10, center = true, $fn = 16);
+    difference() {
+        union() {
+            translate([-w / 2, y0, 0]) rounded_box([w, d, cover_t], 2);
+            translate([-(cav_w - 9) / 2, y0 - tongue_l, cover_t]) cube([cav_w - 9, tongue_l + 2, tongue_t]);
+            for (sx = [-1, 1], sy = [-1, 1])
+                translate([sx * (pcb_w / 2 - 3), sy * (pcb_h / 2 - 3), cover_t])
+                    cylinder(d = 3, h = back_space);
+            translate([0, y0 + d, cover_t / 2]) rotate([0, 90, 0]) cylinder(r = snap_r, h = cav_w - 10, center = true, $fn = 16);
+        }
+        translate([screw_x, screw_y, -1]) cylinder(d = m3_clear, h = cover_t + 2);
+    }
 }
 
 module base() {
     bead_len = body_w - 8;
-    cut0 = usb_x - usb_w / 2 - 2;
-    cut1 = usb_x + usb_w / 2 + 2;
+    cuts = [[usb_x - usb_w / 2 - 2, usb_x + usb_w / 2 + 2], [screw_x - screw_gap - 0.6, screw_x + screw_gap + 0.6]];
     difference() {
         translate([-body_w / 2, -back_overhang, 0]) rounded_box([body_w, total_d, base_t], 3);
         translate([screw_x, reach, base_t]) hull()
@@ -106,7 +112,7 @@ module base() {
                 translate([0, 0, base_t - 0.2]) cylinder(d1 = 3.6, d2 = 7, h = 1.21);
             }
     }
-    for (seg = [[-bead_len / 2, cut0], [cut1, bead_len / 2]])
+    for (seg = [[-bead_len / 2, cuts[0][0]], [cuts[0][1], cuts[1][0]], [cuts[1][1], bead_len / 2]])
         translate([seg[0], 0, 0]) {
             translate([0, -neck_t / 2, 0]) cube([seg[1] - seg[0], neck_t, axis_height]);
             translate([0, 0, axis_height]) rotate([0, 90, 0]) cylinder(d = bead_d, h = seg[1] - seg[0]);
