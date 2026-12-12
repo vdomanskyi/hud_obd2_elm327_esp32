@@ -2,7 +2,7 @@
 
 **English** | [Українська](README.uk.md)
 
-Two 3D-printed groups of parts: a plain display box on a thin base with a hidden tilt screw, and a box for the ESP32 and the optocoupler board. Ready STL files are in [`stl/`](stl), the sources are parametric [OpenSCAD](https://openscad.org/) files.
+Two 3D-printed groups of parts: a plain display box on a thin base with a hidden tilt screw, and a box for the ESP32, the optocoupler board and the 12 → 5 V converter, with a GX16 input and a USB-C output to the display. Ready STL files are in [`stl/`](stl), the sources are parametric [OpenSCAD](https://openscad.org/) files.
 
 | Display with tilt screw | Electronics box |
 |---|---|
@@ -19,6 +19,9 @@ Module sizes differ between sellers. Check these with calipers and change them a
 | `display.scad` | `window_w`, `window_h` | 56 × 28.5 | visible area cut-out |
 | `box.scad` | `esp_l`, `esp_w` | 55 × 28.5 | ESP32 board (the 30-pin version is about 51 long) |
 | `box.scad` | `opto_l`, `opto_w` | 30 × 20 | optocoupler board |
+| `box.scad` | `gx_d` | 16.2 | hole for the GX16 socket (12.2 for GX12) |
+| `box.scad` | `usbc_bl`, `usbc_bw` | 11 × 15 | USB-C socket board |
+| `box.scad` | `dcdc_l`, `dcdc_w` | 22 × 17 | 12 → 5 V converter (MP1584) |
 
 Then export the STL in OpenSCAD, or from the terminal:
 
@@ -39,8 +42,8 @@ Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid
 | `display_housing.stl` | 66 × 51 × 12 |
 | `display_cover.stl` | 63 × 40 × 7 |
 | `display_base.stl` | 66 × 51 × 11 |
-| `box.stl` | 121 × 48 × 25 |
-| `lid.stl` | 97 × 48 × 19 |
+| `box.stl` | 140 × 48 × 25 |
+| `lid.stl` | 116 × 48 × 19 |
 
 ## Hardware
 
@@ -48,6 +51,9 @@ Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid
 |---|---|---|
 | 1 | M3 × 12 set screw (grub screw, hex socket) | tilt |
 | 4 | M3 × 10 screw | box lid |
+| 1 | GX16 6-pin panel socket and plug | input: 12 V, ground, turn signals |
+| 1 | USB-C female socket on a small board (6-pin breakout) | output to the display |
+| 1 | MP1584 (or Mini-360) DC-DC converter, set to 5 V | power for the ESP32 and the display |
 | — | 3M VHB tape or 2 countersunk self-tapping screws ≤ 3.5 mm | base and box to the dashboard |
 
 The M3 screws and the set screw cut their own thread in the plastic.
@@ -60,6 +66,7 @@ The M3 screws and the set screw cut their own thread in the plastic.
 4. Stick the base to the dashboard (VHB tape or two screws).
 5. Slide the housing onto the base from the side: the groove at the back of the housing goes over the round rail of the base. The end of the set screw sits in the small groove of the base and keeps the housing from sliding sideways.
 6. Turn the set screw from the top to set the angle: deeper in raises the front edge, from flat to about 25°. One turn of the key is about 6°. Its end rests on the base, so the housing cannot drop. Nothing sticks out of the box.
-7. In the box: the ESP32 lies with its pins down on the two end supports, the USB socket at the slot. The optocoupler board sits on the corner supports. The lid presses both boards.
+7. In the box, from the bottom up: the USB-C socket board and the DC-DC converter sit in their low cradles on the floor (a drop of hot glue holds them), the USB-C socket in the hole of the end wall. The ESP32 lies above them with its pins down on the end supports. The optocoupler board sits on the corner supports next to it. The GX16 socket goes into the round hole of the other end wall and is held by its nut. The lid presses both boards.
+8. GX16 pins: 1 — +12 V (after the fuse), 2 — ground, 3 — left turn signal, 4 — right turn signal, 5 and 6 spare. Set the converter to 5 V before connecting the ESP32.
 
 Before installing in the car, go through the [checklist](../CHECKLIST.md): the display must not block the view or sit in an airbag zone.
