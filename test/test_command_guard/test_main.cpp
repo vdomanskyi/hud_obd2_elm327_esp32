@@ -9,12 +9,10 @@ void tearDown() {}
 
 void test_allows_adapter_setup() {
     TEST_ASSERT_TRUE(isAllowed("ATZ"));
-    TEST_ASSERT_TRUE(isAllowed("ATI"));
     TEST_ASSERT_TRUE(isAllowed("ATE0"));
     TEST_ASSERT_TRUE(isAllowed("ATL0"));
     TEST_ASSERT_TRUE(isAllowed("ATS0"));
     TEST_ASSERT_TRUE(isAllowed("ATSP0"));
-    TEST_ASSERT_TRUE(isAllowed("TS"));
 }
 
 void test_allows_mode_01_reads() {
@@ -42,6 +40,8 @@ void test_blocks_raw_can_and_risky_at() {
     TEST_ASSERT_FALSE(isAllowed("ATMA"));
     TEST_ASSERT_FALSE(isAllowed("ATPP0CSV00"));  // програмовані параметри адаптера
     TEST_ASSERT_FALSE(isAllowed("ATWS"));
+    TEST_ASSERT_FALSE(isAllowed("ATI"));
+    TEST_ASSERT_FALSE(isAllowed("TS"));
     TEST_ASSERT_FALSE(isAllowed("STPX H:7E0, D:2E"));
 }
 

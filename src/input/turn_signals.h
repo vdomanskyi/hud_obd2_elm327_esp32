@@ -1,34 +1,20 @@
 #pragma once
 
-#include <atomic>
 #include <cstdint>
 
-class TurnSignals {
+class TurnSignalsInput {
 public:
-    static constexpr uint32_t BLINK_MS = 400;
-
-    TurnSignals(uint8_t leftPin, uint8_t rightPin, bool activeLow = true)
-        : left_{leftPin}, right_{rightPin}, activeLow_(activeLow) {}
+    TurnSignalsInput(uint8_t leftPin, uint8_t rightPin)
+        : leftPin_(leftPin), rightPin_(rightPin) {}
 
     void begin();
-    void setExternal(bool left, bool right);
 
-    bool left();
-    bool right();
+    bool left() const;
+    bool right() const;
 
 private:
-    struct Channel {
-        uint8_t pin;
-        bool wasOn = false;
-        uint32_t onSince = 0;
-    };
+    static bool isOn(uint8_t pin);
 
-    bool isOn(uint8_t pin) const;
-    bool lit(Channel &ch, bool external);
-
-    Channel left_;
-    Channel right_;
-    bool activeLow_;
-    std::atomic<bool> externalLeft_{false};
-    std::atomic<bool> externalRight_{false};
+    uint8_t leftPin_;
+    uint8_t rightPin_;
 };

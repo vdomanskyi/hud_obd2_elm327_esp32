@@ -1,5 +1,5 @@
 #include "display/u8g2_screen.h"
-#include "display/logo.h"
+#include "display/infinity_logo.h"
 
 #include <array>
 #include <cstdio>
@@ -64,7 +64,7 @@ void U8g2Screen::drawRpm(const DisplayData &data) {
     const char *text = buf.data();
 
     if (!data.connected) {
-        text = "no OBDII";
+        text = "no OBD2";
     } else if (data.rpm == NO_DATA) {
         text = " ";
     } else {

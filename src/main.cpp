@@ -1,7 +1,7 @@
 #include <Arduino.h>
-#include "elm327/ELM327.h"
+
 #include "display/screen.h"
-#include "transport/transport.h"
+#include "elm327/ELM327.h"
 #include "input/turn_signals.h"
 
 constexpr uint32_t SPLASH_MS = 2000;
@@ -10,15 +10,16 @@ constexpr uint32_t FRAME_MS = 50;
 constexpr uint8_t LEFT_TURN_PIN = 32;
 constexpr uint8_t RIGHT_TURN_PIN = 33;
 
-ELM327 elm327(createTransport());
-QueueHandle_t displayQueue;
-TurnSignals turnSignals(LEFT_TURN_PIN, RIGHT_TURN_PIN);
+OBD2Input obd2Input;
+TurnSignalsInput turnSignals(LEFT_TURN_PIN, RIGHT_TURN_PIN);
 
-void OBDIITask(void * /*unused*/) {
+ELM327 elm327(obd2Input);
+QueueHandle_t displayDataQueue{};
+
+void OBD2Task(void *) {
     while (true) {
         DisplayData data{false, NO_DATA, NO_DATA, false, false};
-        xQueueOverwrite(displayQueue, &data);
-        turnSignals.setExternal(false, false);
+        xQueueOverwrite(displayDataQueue, &data);
 
         elm327.connect();
 
@@ -33,13 +34,7 @@ void OBDIITask(void * /*unused*/) {
             data.connected = true;
             data.speed = elm327.readSpeed(value) ? value : NO_DATA;
             data.rpm = elm327.readRpm(value) ? value : NO_DATA;
-            xQueueOverwrite(displayQueue, &data);
-
-            bool left = false;
-            bool right = false;
-            if (elm327.readTurnSignals(left, right)) {
-                turnSignals.setExternal(left, right);
-            }
+            xQueueOverwrite(displayDataQueue, &data);
 
             vTaskDelay(pdMS_TO_TICKS(ELM327::POLL_PERIOD_MS));
         }
@@ -47,32 +42,32 @@ void OBDIITask(void * /*unused*/) {
 }
 
 void displayTask(void *param) {
-    Screen &scr = *static_cast<Screen *>(param);
+    Screen &scrn = *static_cast<Screen *>(param);
 
-    scr.begin();
-    scr.drawSplash();
+    scrn.begin();
+    scrn.drawSplash();
 
     vTaskDelay(pdMS_TO_TICKS(SPLASH_MS));
 
     DisplayData data{false, NO_DATA, NO_DATA, false, false};
 
     while (true) {
-        xQueueReceive(displayQueue, &data, pdMS_TO_TICKS(FRAME_MS));
+        xQueueReceive(displayDataQueue, &data, pdMS_TO_TICKS(FRAME_MS));
 
         data.leftTurn = turnSignals.left();
         data.rightTurn = turnSignals.right();
 
-        scr.draw(data);
+        scrn.draw(data);
     }
 }
 
 void setup() {
-    displayQueue = xQueueCreate(1, sizeof(DisplayData));
+    displayDataQueue = xQueueCreate(1, sizeof(DisplayData));
 
     elm327.begin();
     turnSignals.begin();
 
-    xTaskCreatePinnedToCore(OBDIITask, "OBDIITask", 8192, nullptr, 1, nullptr, 1);
+    xTaskCreatePinnedToCore(OBD2Task, "OBD2Task", 8192, nullptr, 1, nullptr, 1);
     xTaskCreatePinnedToCore(displayTask, "displayTask", 4096, &createScreen(), 1, nullptr, 1);
 }
 

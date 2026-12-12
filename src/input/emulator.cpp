@@ -1,4 +1,4 @@
-#include "transport/emulator_transport.h"
+#include "input/emulator.h"
 
 namespace {
 constexpr uint32_t OBD_REQUEST_ID = 0x7DF;
@@ -6,25 +6,25 @@ constexpr uint32_t OBD_RESPONSE_ID = 0x7E8;
 constexpr uint32_t RESPONSE_TIMEOUT_MS = 200;
 }
 
-int EmulatorTransport::available() {
+int EmulatorInput::available() {
     return static_cast<int>(out_.length() - pos_);
 }
 
-int EmulatorTransport::read() {
+int EmulatorInput::read() {
     if (pos_ >= out_.length()) {
         return -1;
     }
     return static_cast<uint8_t>(out_[pos_++]);
 }
 
-int EmulatorTransport::peek() {
+int EmulatorInput::peek() {
     if (pos_ >= out_.length()) {
         return -1;
     }
     return static_cast<uint8_t>(out_[pos_]);
 }
 
-size_t EmulatorTransport::write(uint8_t c) {
+size_t EmulatorInput::write(uint8_t c) {
     if (c == '\r') {
         handle(cmd_);
         cmd_ = "";
@@ -34,7 +34,7 @@ size_t EmulatorTransport::write(uint8_t c) {
     return 1;
 }
 
-void EmulatorTransport::handle(const String &cmd) {
+void EmulatorInput::handle(const String &cmd) {
     if (cmd.startsWith("AT")) {
         reply(cmd == "ATZ" ? "ELM327 v1.5" : "OK");
     } else if (cmd.length() == 4 && cmd.startsWith("01")) {
@@ -44,7 +44,7 @@ void EmulatorTransport::handle(const String &cmd) {
     }
 }
 
-String EmulatorTransport::requestPid(uint8_t pid) {
+String EmulatorInput::requestPid(uint8_t pid) {
     CanFrame frame;
     while (can_.receive(frame, 0)) {
     }
@@ -76,7 +76,7 @@ String EmulatorTransport::requestPid(uint8_t pid) {
     return "NO DATA";
 }
 
-void EmulatorTransport::reply(const String &text) {
+void EmulatorInput::reply(const String &text) {
     out_ = out_.substring(pos_) + text + "\r\r>";
     pos_ = 0;
 }

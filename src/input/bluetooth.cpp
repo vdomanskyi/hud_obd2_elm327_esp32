@@ -1,12 +1,12 @@
-#include "transport/bluetooth_transport.h"
+#include "input/bluetooth.h"
 
 #include <algorithm>
 
-void BluetoothTransport::begin() {
+void BluetoothInput::begin() {
     bt_.begin("ESP32-SPP", true);
 }
 
-bool BluetoothTransport::tryConnect() {
+bool BluetoothInput::tryConnect() {
     if (bt_.connected()) {
         return true;
     }
@@ -25,6 +25,6 @@ bool BluetoothTransport::tryConnect() {
     return bt_.connected();
 }
 
-bool BluetoothTransport::connected() {
+bool BluetoothInput::connected() {
     return bt_.connected();
 }
