@@ -97,4 +97,4 @@ module assembly() {
 
 if (part == "box") box();
 else if (part == "lid") lid();
-else assembly();
+else if (part == "all") assembly();
