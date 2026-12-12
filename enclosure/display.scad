@@ -24,7 +24,8 @@ usb_h = 7;
 
 side_gap = 0.2;
 ear_t = 3.2;
-ear_r = 4.5;
+ear_r = 3.5;
+ear_clear = 0.4;
 pivot_in = 3;
 base_t = 2.5;
 rest_gap = 1.2;
@@ -42,13 +43,14 @@ front_y = -cav_h / 2 - wall;
 pocket_y0 = -cav_h / 2;
 pocket_y1 = cav_h / 2 + 1.2;
 snap_r = 0.5;
-pivot_y = pocket_y1 + 1.0 + m3_tap / 2;
+pivot_y = pocket_y1 + 1.0 + ear_r + ear_clear;
 pivot_z = full_h - pivot_in;
-back_y = pivot_y + m3_tap / 2 + 1.5;
+back_y = pivot_y + ear_r + ear_clear;
 total_d = back_y - front_y;
 
 axis_height = base_t + rest_gap + pivot_in;
-ear_x = body_w / 2 + side_gap;
+ear_x = body_w / 2 - ear_t;
+notch_x = ear_x - side_gap;
 reach = pivot_y - front_y;
 
 module housing() {
@@ -65,8 +67,14 @@ module housing() {
         translate([0, pocket_y1, body_h + cover_t / 2]) rotate([0, 90, 0]) cylinder(r = snap_r + 0.15, h = cav_w - 8, center = true, $fn = 16);
         translate([0, cav_h / 2 - 1, body_h - usb_h / 2 - 0.5]) rotate([-90, 0, 0]) hull()
             for (x = [-1, 1]) translate([x * (usb_w - usb_h) / 2, 0, 0]) cylinder(d = usb_h, h = back_y - cav_h / 2 + 2);
-        for (s = [-1, 1])
-            translate([s * (body_w / 2 + 1), pivot_y, pivot_z]) rotate([0, -s * 90, 0]) cylinder(d = m3_tap, h = 10);
+        for (s = [-1, 1]) {
+            translate([s < 0 ? -body_w / 2 - 1 : notch_x, pivot_y, pivot_z]) rotate([180, 0, 0]) hull()
+                for (a = [0, max_tilt + 3]) rotate([-a, 0, 0]) {
+                    rotate([0, 90, 0]) cylinder(r = ear_r + ear_clear, h = body_w / 2 - notch_x + 1);
+                    translate([0, -ear_r - ear_clear, -20]) cube([body_w / 2 - notch_x + 1, 2 * (ear_r + ear_clear), 20]);
+                }
+            translate([s * (notch_x + 0.01), pivot_y, pivot_z]) rotate([0, -s * 90, 0]) cylinder(d = m3_tap, h = 8);
+        }
     }
 }
 
@@ -90,10 +98,10 @@ module ear() {
 }
 
 module base() {
-    w = 2 * (ear_x + ear_t);
+    w = body_w;
     difference() {
         union() {
-            translate([-w / 2, -ear_r, 0]) rounded_box([w, reach + ear_r, base_t], 3);
+            translate([-w / 2, -(back_y - pivot_y), 0]) rounded_box([w, total_d, base_t], 3);
             for (s = [-1, 1]) translate([s < 0 ? -ear_x - ear_t : ear_x, 0, 0]) ear();
         }
         for (s = [-1, 1])
