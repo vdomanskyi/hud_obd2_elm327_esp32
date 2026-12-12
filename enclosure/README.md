@@ -2,7 +2,7 @@
 
 **English** | [Українська](README.uk.md)
 
-Two 3D-printed groups of parts: a compact display housing on a flat base with a tilt screw, and a box for the ESP32 and the optocoupler board. Ready STL files are in [`stl/`](stl), the sources are parametric [OpenSCAD](https://openscad.org/) files.
+Two 3D-printed groups of parts: a plain display box on a thin base with a hidden tilt screw, and a box for the ESP32 and the optocoupler board. Ready STL files are in [`stl/`](stl), the sources are parametric [OpenSCAD](https://openscad.org/) files.
 
 | Display with tilt screw | Electronics box |
 |---|---|
@@ -26,20 +26,19 @@ Then export the STL in OpenSCAD, or from the terminal:
 openscad -D 'part="housing"' -o stl/display_housing.stl display.scad
 ```
 
-Parts: `display.scad` → `housing`, `cover`, `base`, `knob`; `box.scad` → `box`, `lid`. Without `part` you get the assembly; `-D tilt=20` shows it tilted.
+Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid`. Without `part` you get the assembly; `-D tilt=12` shows it tilted.
 
 ## Printing
 
 - **Material: PETG or ASA.** A dashboard gets hotter than 80 °C in the sun, PLA will warp.
 - 0.2 mm layers, 4 walls, 25 % infill, no supports.
-- Orientation: housing with the window face down, covers flat side down, base and box on their bottom, knob with the hex pocket up.
+- Orientation: housing with the window face down, covers flat side down, base and box on their bottom.
 
 | STL | Size, mm |
 |---|---|
-| `display_housing.stl` | 76 × 57 × 16 |
-| `display_cover.stl` | 76 × 43 × 13 |
-| `display_base.stl` | 85 × 66 × 16 |
-| `display_knob.stl` | 16 × 16 × 8 |
+| `display_housing.stl` | 76 × 61 × 18 |
+| `display_cover.stl` | 73 × 42 × 13 |
+| `display_base.stl` | 76 × 61 × 11 |
 | `box.stl` | 121 × 48 × 25 |
 | `lid.stl` | 97 × 48 × 19 |
 
@@ -47,21 +46,20 @@ Parts: `display.scad` → `housing`, `cover`, `base`, `knob`; `box.scad` → `bo
 
 | Qty | Part | Where |
 |---|---|---|
-| 2 | M3 × 10 screw | display hinge |
-| 1 | M4 × 40 hex head screw + M4 nut | tilt screw |
+| 1 | M3 × 20 set screw (grub screw, hex socket) | tilt |
 | 4 | M3 × 10 screw | display cover |
 | 4 | M3 × 10 screw | box lid |
 | — | 3M VHB tape or 2 countersunk self-tapping screws ≤ 3.5 mm | base and box to the dashboard |
 
-The M3 screws cut their own thread in the plastic.
+The M3 screws and the set screw cut their own thread in the plastic.
 
 ## Assembly
 
-1. Push the M4 nut into the hex pocket of the housing tab from the back.
-2. Put the display in the housing, glass down. Route the cable through the slot in the cover and screw the cover on: its pins press the PCB in place.
-3. Press the M4 screw head into the knob and screw it into the tab from the screen side.
-4. Put the housing between the base ears and screw in the two M3 × 10 hinge screws. Tighten them until the housing turns with a little friction, so it does not rattle.
-5. The housing rests on the tip of the M4 screw, which sits in the groove of the base. Turn the knob to raise or lower the front edge: from flat to about 25°.
+1. Put the display in the housing, glass down. Route the cable through the slot in the cover and screw the cover on: its pins press the PCB in place.
+2. Screw the M3 × 20 set screw into the small hole next to the window, from the top, with a 1.5 mm hex key, until its end just shows at the bottom.
+3. Stick the base to the dashboard (VHB tape or two screws).
+4. Slide the housing onto the base from the side: the groove at the back of the housing goes over the round rail of the base. The end of the set screw sits in the small groove at the front of the base and keeps the housing from sliding sideways.
+5. Turn the set screw from the top to set the angle: deeper in raises the front edge, from flat to about 15°. Nothing sticks out of the box.
 6. In the box: the ESP32 lies with its pins down on the two end supports, the USB socket at the slot. The optocoupler board sits on the corner supports. The lid presses both boards.
 
 Before installing in the car, go through the [checklist](../CHECKLIST.md): the display must not block the view or sit in an airbag zone.
