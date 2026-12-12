@@ -21,6 +21,8 @@ rim = 1.2;
 
 usb_w = 12.5;
 usb_h = 7;
+stop_x = 18;
+stop_len = 12;
 
 side_gap = 0.2;
 ear_t = 3.2;
@@ -52,6 +54,8 @@ axis_height = base_t + rest_gap + pivot_in;
 ear_x = body_w / 2 - ear_t;
 notch_x = ear_x - side_gap;
 reach = pivot_y - front_y;
+stop_y = pocket_y1 + 1.0 + m3_tap / 2;
+stop_reach = pivot_y - stop_y;
 
 module housing() {
     difference() {
@@ -75,6 +79,7 @@ module housing() {
                 }
             translate([s * (notch_x + 0.01), pivot_y, pivot_z]) rotate([0, -s * 90, 0]) cylinder(d = m3_tap, h = 8);
         }
+        translate([stop_x, stop_y, -1]) cylinder(d = m3_tap, h = full_h + 2);
     }
 }
 
@@ -118,6 +123,7 @@ module base() {
 }
 
 module assembly() {
+    tip_z = pivot_z + (axis_height - base_t + stop_reach * sin(tilt)) / cos(tilt);
     color("dimgray") base();
     for (s = [-1, 1])
         color("silver") translate([s * (ear_x + ear_t), 0, axis_height]) rotate([0, -s * 90, 0]) cylinder(d = 3, h = 10);
@@ -125,6 +131,7 @@ module assembly() {
         translate([0, -pivot_y, -pivot_z]) {
             color("steelblue") housing();
             color("lightsteelblue") translate([0, 0, full_h]) mirror([0, 0, 1]) cover();
+            color("silver") translate([stop_x, stop_y, tip_z - stop_len]) cylinder(d = 3, h = stop_len);
         }
 }
 
