@@ -2,9 +2,9 @@
 
 **English** | [Українська](README.uk.md)
 
-Two 3D-printed groups of parts: a plain display box on a thin base with a hidden tilt screw, and a box for the ESP32 and the optocoupler board. Ready STL files are in [`stl/`](stl), the sources are parametric [OpenSCAD](https://openscad.org/) files.
+Two 3D-printed groups of parts: a plain display box on a thin base with a friction hinge, and a box for the ESP32 and the optocoupler board. Ready STL files are in [`stl/`](stl), the sources are parametric [OpenSCAD](https://openscad.org/) files.
 
-| Display with tilt screw | Electronics box |
+| Display on a friction hinge | Electronics box |
 |---|---|
 | ![Display](../docs/enclosure_display.png) | ![Box](../docs/enclosure_box.png) |
 
@@ -36,9 +36,9 @@ Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid
 
 | STL | Size, mm |
 |---|---|
-| `display_housing.stl` | 66 × 49 × 12 |
+| `display_housing.stl` | 66 × 46 × 12 |
 | `display_cover.stl` | 63 × 40 × 7 |
-| `display_base.stl` | 66 × 49 × 9 |
+| `display_base.stl` | 73 × 48 × 11 |
 | `box.stl` | 121 × 48 × 25 |
 | `lid.stl` | 97 × 48 × 19 |
 
@@ -46,20 +46,19 @@ Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid
 
 | Qty | Part | Where |
 |---|---|---|
-| 1 | M3 × 12 set screw (grub screw, hex socket) | tilt |
+| 2 | M3 × 10 countersunk screw (DIN 7991 / ISO 10642) | hinge |
 | 4 | M3 × 10 screw | box lid |
 | — | 3M VHB tape or 2 countersunk self-tapping screws ≤ 3.5 mm | base and box to the dashboard |
 
-The M3 screws and the set screw cut their own thread in the plastic.
+The M3 screws cut their own thread in the plastic.
 
 ## Assembly
 
-1. Solder the wires straight to the display pins (there is 5 mm of room behind the PCB, no Dupont connectors) and lead them out through the slot in the back wall, which also fits a USB-C plug.
+1. Solder the wires straight to the display pins (there is 5 mm of room behind the PCB, no Dupont connectors) and lead them out through the slot in the middle of the back wall, which also fits a USB-C plug.
 2. Put the display in the housing, glass down. Hook the front tongue of the cover into the housing and press the back edge until it clicks in: its pins press the PCB in place.
-3. Screw the M3 × 12 set screw into the small hole in the middle of the back edge, right above the hinge, from the top, with a 1.5 mm hex key, until its end just shows at the bottom.
-4. Stick the base to the dashboard (VHB tape or two screws).
-5. Slide the housing onto the base from the side: the groove at the back of the housing goes over the round rail of the base. The end of the set screw sits in the small groove of the base and keeps the housing from sliding sideways.
-6. Turn the set screw from the top to set the angle: deeper in raises the front edge, from flat to about 25°. One turn of the key is about 8°. Nothing sticks out of the box.
-7. In the box: the ESP32 lies with its pins down on the two end supports, the USB socket at the slot. The optocoupler board sits on the corner supports. The lid presses both boards.
+3. Stick the base to the dashboard (VHB tape or two screws).
+4. Put the back of the housing between the two ears of the base and drive an M3 × 10 countersunk screw through each ear into the housing. The first time, the screws cut the thread.
+5. Set the angle by hand, from flat to about 25°, and tighten both screws: the ears press against the sides of the housing and hold it by friction. To change the angle, loosen them half a turn.
+6. In the box: the ESP32 lies with its pins down on the two end supports, the USB socket at the slot. The optocoupler board sits on the corner supports. The lid presses both boards.
 
 Before installing in the car, go through the [checklist](../CHECKLIST.md): the display must not block the view or sit in an airbag zone.
