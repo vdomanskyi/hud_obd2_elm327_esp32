@@ -52,15 +52,18 @@ Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid
 | 1 | M3 × 12 set screw (grub screw, hex socket) | tilt |
 | 4 | M3 × 10 screw | box lid |
 | 1 | GX16 6-pin panel socket and plug | input: 12 V, ground, turn signals |
-| 1 | USB-C female socket on a small board (6-pin breakout) | output to the display |
+| 2 | USB-C female socket on a small 16-pin breakout board (with D+ and D−; the 6-pin ones carry power only) | box output and display input |
+| 1 | USB-C to USB-C data cable (not a charge-only one) | box to display |
 | 1 | MP1584 (or Mini-360) DC-DC converter, set to 5 V | power for the ESP32 and the display |
 | — | 3M VHB tape or 2 countersunk self-tapping screws ≤ 3.5 mm | base and box to the dashboard |
 
 The M3 screws and the set screw cut their own thread in the plastic.
 
+The USB-C cable does not carry USB here: VBUS and GND carry 5 V, D+ and D− carry SDA and SCL of the display. Never plug either end into a computer or a charger.
+
 ## Assembly
 
-1. Solder the wires straight to the display pins (there is 5 mm of room behind the PCB, no Dupont connectors) and lead them out through the slot in the middle of the back wall, which also fits a USB-C plug.
+1. Solder four short wires from the display pins to a USB-C socket board: VCC → VBUS, GND → GND, SDA → D+, SCL → D−. Do the same in the box from the ESP32 (5 V, GND, SDA, SCL) to the other socket board. Put the display board in the cover between the low ribs, socket towards the back wall: it comes out at the slot in the middle of the back wall. There is 5 mm of room behind the display PCB, no Dupont connectors.
 2. Put the display in the housing, glass down. Hook the front tongue of the cover into the housing and press the back edge until it clicks in: its pins press the PCB in place.
 3. Screw the M3 × 12 set screw into the small hole at the back edge, right above the hinge and 18 mm to the right of the USB slot, from the top, with a 1.5 mm hex key, until its end just shows at the bottom.
 4. Stick the base to the dashboard (VHB tape or two screws).

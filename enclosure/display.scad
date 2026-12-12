@@ -24,6 +24,10 @@ screw_reach = 4.5;
 usb_w = 12.5;
 usb_h = 7;
 usb_x = 0;
+usbc_bl = 11;
+usbc_bw = 15;
+usbc_t = 1.6;
+usbc_sock_h = 3.2;
 screw_x = 18;
 
 bead_d = 6;
@@ -71,7 +75,7 @@ module housing() {
             cube([cav_w, cav_h, body_h]);
         translate([screw_x, screw_y, -1]) cylinder(d = m3_tap, h = full_h + 2);
         translate([0, pocket_y1, body_h + cover_t / 2]) rotate([0, 90, 0]) cylinder(r = snap_r + 0.15, h = cav_w - 8, center = true, $fn = 16);
-        translate([usb_x, body_d / 2 - wall - 1, body_h - usb_h / 2 - 0.5]) rotate([-90, 0, 0]) hull()
+        translate([usb_x, body_d / 2 - wall - 1, body_h - usbc_t - usbc_sock_h / 2]) rotate([-90, 0, 0]) hull()
             for (x = [-1, 1]) translate([x * (usb_w - usb_h) / 2, 0, 0]) cylinder(d = usb_h, h = wall + rail_l + 2);
         for (seg = [[-body_w / 2 - 1, screw_x - screw_gap], [screw_x + screw_gap, body_w / 2 + 1]])
             translate([seg[0], groove_y, groove_z]) rotate([0, 90, 0]) {
@@ -94,6 +98,10 @@ module cover() {
                 translate([sx * (pcb_w / 2 - 3), sy * (pcb_h / 2 - 3), cover_t])
                     cylinder(d = 3, h = back_space);
             translate([0, y0 + d, cover_t / 2]) rotate([0, 90, 0]) cylinder(r = snap_r, h = cav_w - 10, center = true, $fn = 16);
+            translate([usb_x, cav_h / 2, cover_t]) difference() {
+                translate([-usbc_bw / 2 - 1.5, -usbc_bl - 1.5, 0]) cube([usbc_bw + 3, usbc_bl + 1.5, 1.2]);
+                translate([-usbc_bw / 2 - 0.2, -usbc_bl - 0.2, -1]) cube([usbc_bw + 0.4, usbc_bl + 1, 3]);
+            }
         }
         translate([screw_x, screw_y, -1]) cylinder(d = m3_clear, h = cover_t + 2);
     }
@@ -126,6 +134,8 @@ module assembly() {
         translate([0, -groove_y, -groove_z]) {
             color("steelblue") housing();
             color("lightsteelblue") translate([0, 0, full_h]) mirror([0, 0, 1]) cover();
+            color("seagreen") translate([usb_x - usbc_bw / 2, cav_h / 2 - usbc_bl, body_h - usbc_t]) cube([usbc_bw, usbc_bl, usbc_t]);
+            color("silver") translate([usb_x - 4.45, cav_h / 2 - 7.3 + 1, body_h - usbc_t - usbc_sock_h]) cube([8.9, 7.3, usbc_sock_h]);
             color("silver") translate([screw_x, screw_y, tip_z - screw_len]) cylinder(d = 3, h = screw_len);
         }
 }
