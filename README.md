@@ -12,7 +12,7 @@ The ESP32 reads speed and RPM from an ELM327 OBD2 adapter over Bluetooth. Turn s
 
 ![Wiring diagram](docs/wiring.svg)
 
-Before buying parts and installing in a car, go through the [parts and safety checklist](CHECKLIST.md).
+Before buying parts and installing in a car, go through the [parts and safety checklist](CHECKLIST.md). A 3D-printable [enclosure](enclosure/README.md) with a tilt screw for the display is in `enclosure/`.
 
 | Part | Connection |
 |---|---|
@@ -78,6 +78,7 @@ src/
   input/              data sources: Bluetooth, Wokwi emulator, turn signals
   display/            U8g2 screen, logo
 lib/can_emulator/     virtual car on a software CAN bus
+enclosure/            3D-printable enclosure (OpenSCAD + STL)
 test/                 unit tests
 ```
 
