@@ -1,7 +1,8 @@
 include <common.scad>
 
 part = "all";
-tilt = 10;
+base_angle = 12;
+tilt = base_angle;
 
 pcb_w = 60.5;
 pcb_h = 37.0;
@@ -19,17 +20,17 @@ front_t = 1.6;
 cover_t = 2;
 rim = 1.2;
 
-screw_len = 30;
+screw_len = 16;
+trim = 2;
 usb_w = 12.5;
 usb_h = 7;
-usb_x = -16;
+usb_x = 0;
 
 bead_d = 4;
 neck_t = 1.2;
 hinge_gap = 0.3;
 base_t = 2.5;
 rest_gap = 1.5;
-max_tilt = 20;
 
 tongue_t = 1.2;
 tongue_l = 1.0;
@@ -46,7 +47,7 @@ screw_y = pocket_y0 - tongue_l - 1.0 - m3_tap / 2;
 front_y = screw_y - m3_tap / 2 - 1.2;
 groove_r = (bead_d + hinge_gap) / 2;
 groove_z = full_h - groove_r - 0.8;
-wedge = asin(neck_t / 2 / (bead_d / 2)) + max_tilt + 2;
+wedge = asin(neck_t / 2 / (bead_d / 2)) + base_angle + trim + 2;
 groove_y = pocket_y1 + 1.4 + groove_r;
 back_y = groove_y + groove_r + 1.0;
 total_d = back_y - front_y;
@@ -54,7 +55,9 @@ total_d = back_y - front_y;
 axis_height = base_t + rest_gap + (full_h - groove_z);
 reach = groove_y - screw_y;
 back_overhang = back_y - groove_y;
-base_d = back_overhang + reach + 8;
+base_d = back_overhang + reach + 4;
+housing_drop = full_h - groove_z;
+pad_depth = screw_len - full_h - 0.8 * trim - 0.2;
 
 module housing() {
     difference() {
@@ -96,13 +99,20 @@ module base() {
     cut = [usb_x - usb_w / 2 - 2, usb_x + usb_w / 2 + 2];
     difference() {
         translate([-body_w / 2, -back_overhang, 0]) rounded_box([body_w, base_d, base_t], 3);
-        translate([0, 0, base_t]) hull()
-            for (y = [reach - 1, reach + 6]) translate([0, y, 0]) sphere(d = 3);
         for (x = [-1, 1])
             translate([x * 18, base_d / 2 - back_overhang, -1]) {
                 cylinder(d = 3.6, h = base_t + 2);
                 translate([0, 0, base_t - 0.2]) cylinder(d1 = 3.6, d2 = 7, h = 1.21);
             }
+    }
+    difference() {
+        intersection() {
+            translate([0, 0, axis_height]) rotate([base_angle, 0, 0])
+                translate([-4, reach - 4, -housing_drop - pad_depth - 40]) cube([8, 8, 40]);
+            translate([-4, 0, 0]) cube([8, base_d - back_overhang - 0.5, 40]);
+        }
+        translate([0, 0, axis_height]) rotate([base_angle, 0, 0]) hull()
+            for (y = [-2, 2]) translate([0, reach + y, -housing_drop - pad_depth + 0.9]) sphere(d = 3);
     }
     for (seg = [[-bead_len / 2, cut[0]], [cut[1], bead_len / 2]])
         translate([seg[0], 0, 0]) {
@@ -112,7 +122,7 @@ module base() {
 }
 
 module assembly() {
-    tip_z = groove_z - (base_t - axis_height - reach * sin(tilt)) / cos(tilt);
+    tip_z = groove_z + (housing_drop + pad_depth + reach * sin(tilt - base_angle)) / cos(tilt - base_angle);
     color("dimgray") base();
     translate([0, 0, axis_height]) rotate([tilt, 0, 0]) rotate([180, 0, 0])
         translate([0, -groove_y, -groove_z]) {
