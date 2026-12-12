@@ -24,6 +24,7 @@ screw_off = 2.0;
 usb_w = 12.5;
 usb_h = 7;
 usb_x = -16;
+screw_x = -usb_x;
 
 bead_d = 4;
 neck_t = 1.2;
@@ -67,7 +68,7 @@ module housing() {
             cube([cav_w, glass_h + 1, glass_t + 0.01]);
         translate([-cav_w / 2, -cav_h / 2, front_t + glass_t])
             cube([cav_w, cav_h, body_h]);
-        translate([0, screw_y, -1]) cylinder(d = m3_tap, h = full_h + 2);
+        translate([screw_x, screw_y, -1]) cylinder(d = m3_tap, h = full_h + 2);
         translate([0, pocket_y1, body_h + cover_t / 2]) rotate([0, 90, 0]) cylinder(r = snap_r + 0.15, h = cav_w - 8, center = true, $fn = 16);
         translate([usb_x, body_d / 2 - wall - 1, body_h - usb_h / 2 - 0.5]) rotate([-90, 0, 0]) hull()
             for (x = [-1, 1]) translate([x * (usb_w - usb_h) / 2, 0, 0]) cylinder(d = usb_h, h = wall + rail_l + 2);
@@ -97,7 +98,7 @@ module base() {
     cut1 = usb_x + usb_w / 2 + 2;
     difference() {
         translate([-body_w / 2, -back_overhang, 0]) rounded_box([body_w, total_d, base_t], 3);
-        translate([0, reach, base_t]) hull()
+        translate([screw_x, reach, base_t]) hull()
             for (y = [-1, 6]) translate([0, y, 0]) sphere(d = 3);
         for (x = [-1, 1])
             translate([x * 18, total_d / 2, -1]) {
@@ -119,7 +120,7 @@ module assembly() {
         translate([0, -groove_y, -groove_z]) {
             color("steelblue") housing();
             color("lightsteelblue") translate([0, 0, full_h]) mirror([0, 0, 1]) cover();
-            color("silver") translate([0, screw_y, tip_z - screw_len]) cylinder(d = 3, h = screw_len);
+            color("silver") translate([screw_x, screw_y, tip_z - screw_len]) cylinder(d = 3, h = screw_len);
         }
 }
 
