@@ -36,9 +36,9 @@ Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid
 
 | STL | Size, mm |
 |---|---|
-| `display_housing.stl` | 66 × 63 × 12 |
-| `display_cover.stl` | 63 × 50 × 7 |
-| `display_base.stl` | 66 × 63 × 11 |
+| `display_housing.stl` | 66 × 57 × 12 |
+| `display_cover.stl` | 63 × 47 × 7 |
+| `display_base.stl` | 66 × 57 × 11 |
 | `box.stl` | 121 × 48 × 25 |
 | `lid.stl` | 97 × 48 × 19 |
 

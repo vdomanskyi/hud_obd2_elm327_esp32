@@ -19,9 +19,9 @@ front_t = 1.6;
 cover_t = 2;
 rim = 1.2;
 
-rail_l = 20;
+rail_l = 14.5;
 screw_len = 12;
-screw_off = 4.5;
+screw_off = 3.2;
 cover_screw_x = 26;
 usb_w = 12.5;
 usb_h = 7;
@@ -32,7 +32,7 @@ neck_t = 1.6;
 hinge_gap = 0.4;
 base_t = 2.5;
 rest_gap = 1.5;
-max_tilt = 30;
+max_tilt = 25;
 
 tongue_t = 1.2;
 tongue_l = 1.0;
@@ -51,7 +51,7 @@ groove_y = body_d / 2 + rail_l - groove_r - 1.2;
 groove_z = full_h - groove_r - 0.8;
 wedge = asin(neck_t / 2 / (bead_d / 2)) + max_tilt + 2;
 pocket_y0 = -cav_h / 2;
-pocket_y1 = body_d / 2 + 9;
+pocket_y1 = body_d / 2 + screw_off + 2.6;
 
 axis_height = base_t + rest_gap + (full_h - groove_z);
 reach = groove_y - screw_y;
