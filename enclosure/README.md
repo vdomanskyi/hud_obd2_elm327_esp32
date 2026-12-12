@@ -56,7 +56,7 @@ The M3 screws and the set screw cut their own thread in the plastic.
 
 1. Solder the wires straight to the display pins (there is 5 mm of room behind the PCB, no Dupont connectors) and lead them out through the slot in the back wall, which also fits a USB-C plug.
 2. Put the display in the housing, glass down. Hook the front tongue of the cover into the housing and press the back edge until it clicks in: its pins press the PCB in place.
-3. Screw the M3 × 12 set screw into the small hole in the right back corner, right above the hinge, from the top, with a 1.5 mm hex key, until its end just shows at the bottom.
+3. Screw the M3 × 12 set screw into the small hole in the middle of the back edge, right above the hinge, from the top, with a 1.5 mm hex key, until its end just shows at the bottom.
 4. Stick the base to the dashboard (VHB tape or two screws).
 5. Slide the housing onto the base from the side: the groove at the back of the housing goes over the round rail of the base. The end of the set screw sits in the small groove of the base and keeps the housing from sliding sideways.
 6. Turn the set screw from the top to set the angle: deeper in raises the front edge, from flat to about 25°. One turn of the key is about 8°. Nothing sticks out of the box.

@@ -24,7 +24,7 @@ screw_reach = 3.5;
 usb_w = 12.5;
 usb_h = 7;
 usb_x = -16;
-screw_x = -usb_x;
+screw_x = 0;
 
 bead_d = 4;
 neck_t = 1.2;
