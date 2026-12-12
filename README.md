@@ -12,6 +12,8 @@ The ESP32 reads speed and RPM from an ELM327 OBD2 adapter over Bluetooth. Turn s
 
 ![Wiring diagram](docs/wiring.svg)
 
+Before buying parts and installing in a car, go through the [parts and safety checklist](CHECKLIST.md).
+
 | Part | Connection |
 |---|---|
 | ESP32 DevKit | — |
