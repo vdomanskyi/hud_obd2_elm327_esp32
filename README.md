@@ -2,6 +2,8 @@
 
 **English** | [Українська](README.uk.md)
 
+[![Run in Wokwi](https://img.shields.io/badge/Run%20in-Wokwi-2ea44f)](https://wokwi.com/projects/483200258646807553)
+
 Shows speed, engine RPM and turn signals on a small OLED display. The image is mirrored so it can be reflected in the windshield as a HUD.
 
 The ESP32 reads speed and RPM from an ELM327 OBD2 adapter over Bluetooth. Turn signals are read directly from two pins.
@@ -42,6 +44,10 @@ PlatformIO finds the board's port on its own. If several devices are connected, 
 ## Wokwi simulation
 
 Wokwi has no Bluetooth adapter, so the `wokwi` environment uses an ELM327 emulator instead (`src/input/emulator.*`). It runs on top of a software CAN bus with a virtual car (`lib/can_emulator`). The simulated display is an SSD1306. Turn signals are toggled with the buttons or the ← and → keys.
+
+The quickest way is to [open the project in the browser](https://wokwi.com/projects/483200258646807553) and press Start, nothing to install.
+
+To run your own changes locally:
 
 ```sh
 pio run -e wokwi
