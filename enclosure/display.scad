@@ -20,14 +20,14 @@ cover_t = 2;
 rim = 1.2;
 
 screw_len = 12;
-screw_reach = 3.5;
+screw_reach = 4.5;
 usb_w = 12.5;
 usb_h = 7;
 usb_x = 0;
 screw_x = 18;
 
-bead_d = 4;
-neck_t = 1.2;
+bead_d = 6;
+neck_t = 2;
 hinge_gap = 0.3;
 base_t = 2.5;
 rest_gap = 1.5;
