@@ -8,6 +8,8 @@ Shows speed, engine RPM and turn signals on a small OLED display. The image is m
 
 The ESP32 reads speed and RPM from an ELM327 OBD2 adapter over Bluetooth. Turn signals are read directly from two pins.
 
+Built for and used in an **Infiniti FX35 (2007, S50)**. Speed and RPM come from standard OBD2 PIDs, so it should work in other cars too; the turn signal wiring and the place for the display depend on the car.
+
 ## Hardware
 
 ![Wiring diagram](docs/wiring.svg)
