@@ -20,6 +20,13 @@ The ESP32 reads speed and RPM from an ELM327 OBD2 adapter over Bluetooth. Turn s
 
 The turn signal pins use the internal pull-up. A turn signal counts as on when its pin is pulled to ground, for example by an optocoupler driven by the lamp. Blinking comes from the signal itself: the firmware shows the arrow whenever the pin is active.
 
+## Flash a ready-made firmware
+
+Every [release](../../releases/latest) has a `hud-esp32-vX.Y.Z.bin` file with everything the board needs. Flash it to offset `0x0`:
+
+- in the browser (Chrome or Edge): open https://espressif.github.io/esptool-js/, connect the board, set the address to `0x0`, pick the file and press Program;
+- or from the terminal: `esptool.py --chip esp32 write_flash 0x0 hud-esp32-vX.Y.Z.bin`.
+
 ## Build and flash
 
 You need [PlatformIO](https://platformio.org/).
