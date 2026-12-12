@@ -53,10 +53,10 @@
 
   <g>
     <rect x="520" y="254" width="80" height="30" rx="6" fill="#facc15"/>
-    <text x="560" y="274" text-anchor="middle" font-size="13">Лівий</text>
+    <text x="560" y="274" text-anchor="middle" font-size="13">Left</text>
     <rect x="520" y="294" width="80" height="30" rx="6" fill="#facc15"/>
-    <text x="560" y="314" text-anchor="middle" font-size="13">Правий</text>
+    <text x="560" y="314" text-anchor="middle" font-size="13">Right</text>
   </g>
   
-  <text x="40" y="396" fill="#6b7280" font-size="12">Поворотник увімкнено, коли пін замкнутий на GND (у машині — через оптопару, у Wokwi — кнопкою).</text>
+  <text x="40" y="396" fill="#6b7280" font-size="12">A turn signal is on when its pin is pulled to GND (in the car via an optocoupler, in Wokwi via a button).</text>
 </svg>

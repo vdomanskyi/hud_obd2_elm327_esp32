@@ -1,82 +1,86 @@
-# OBD2-спідометр на ESP32
+# ESP32 OBD2 HUD speedometer
 
-Показує швидкість, оберти двигуна й поворотники на маленькому OLED-дисплеї. Зображення віддзеркалене, щоб його можна було відбивати в лобовому склі як HUD.
+**English** | [Українська](README.uk.md)
 
-Дані про швидкість і оберти ESP32 бере з OBD2-адаптера ELM327 по Bluetooth. Поворотники читає напряму з двох пінів.
+Shows speed, engine RPM and turn signals on a small OLED display. The image is mirrored so it can be reflected in the windshield as a HUD.
 
-## Залізо
+The ESP32 reads speed and RPM from an ELM327 OBD2 adapter over Bluetooth. Turn signals are read directly from two pins.
 
-![Схема підключення](docs/wiring.svg)
+## Hardware
 
-| Що | Підключення |
+![Wiring diagram](docs/wiring.svg)
+
+| Part | Connection |
 |---|---|
 | ESP32 DevKit | — |
 | OLED SSD1309 128×64, I2C | SDA → GPIO 21, SCL → GPIO 22 |
-| Лівий поворотник | GPIO 32 |
-| Правий поворотник | GPIO 33 |
-| Адаптер ELM327 Bluetooth | ім'я містить `OBDII`, PIN `0000` |
+| Left turn signal | GPIO 32 |
+| Right turn signal | GPIO 33 |
+| ELM327 Bluetooth adapter | name contains `OBDII`, PIN `0000` |
 
-Піни поворотників мають внутрішню підтяжку до живлення. Поворотник вважається увімкненим, коли пін замкнутий на землю, наприклад через оптопару від лампи. Моргання бере з самого сигналу: прошивка показує стрілку тоді, коли на піні є сигнал.
+The turn signal pins use the internal pull-up. A turn signal counts as on when its pin is pulled to ground, for example by an optocoupler driven by the lamp. Blinking comes from the signal itself: the firmware shows the arrow whenever the pin is active.
 
-## Збірка й прошивка
+## Build and flash
 
-Потрібен [PlatformIO](https://platformio.org/).
+You need [PlatformIO](https://platformio.org/).
 
 ```sh
-pio run -e esp32dev            # зібрати
-pio run -e esp32dev -t upload  # прошити
-pio device monitor             # лог з плати
+pio run -e esp32dev            # build
+pio run -e esp32dev -t upload  # flash
+pio device monitor             # serial log
 ```
 
-PlatformIO сам знаходить порт плати. Якщо підключено кілька пристроїв, вкажіть порт явно: `pio run -t upload --upload-port /dev/cu.usbserial-0001` (на Windows `COM3`).
+PlatformIO finds the board's port on its own. If several devices are connected, pass the port explicitly: `pio run -t upload --upload-port /dev/cu.usbserial-0001` (`COM3` on Windows).
 
-## Симуляція у Wokwi
+## Wokwi simulation
 
-У Wokwi немає Bluetooth-адаптера. Тому в середовищі `wokwi` замість нього працює емулятор ELM327 (`src/input/emulator.*`) поверх програмної CAN-шини з віртуальним авто (`lib/can_emulator`). Дисплей у симуляції — SSD1306. Поворотники вмикаються кнопками або клавішами ← і →.
+Wokwi has no Bluetooth adapter, so the `wokwi` environment uses an ELM327 emulator instead (`src/input/emulator.*`). It runs on top of a software CAN bus with a virtual car (`lib/can_emulator`). The simulated display is an SSD1306. Turn signals are toggled with the buttons or the ← and → keys.
 
 ```sh
 pio run -e wokwi
 ```
 
-Після збірки запустіть симуляцію через розширення Wokwi для VS Code. Налаштування лежать у `wokwi.toml` і `diagram.json`.
+After building, start the simulation with the Wokwi extension for VS Code. The setup lives in `wokwi.toml` and `diagram.json`.
 
-## Тести
+## Tests
 
-Тести запускаються на комп'ютері, плата не потрібна:
+Tests run on your computer, no board needed:
 
 ```sh
 pio test -e native
 ```
 
-## Захист від запису в машину
+## Protection against writing to the car
 
-Кожна команда до адаптера спершу проходить білий список у `src/elm327/command_guard.h`. Дозволено лише налаштування адаптера (`ATZ`, `ATE0`, `ATL0`, `ATS0`, `ATSP0`) і читання параметрів у режимі 01 (`01XX`). Усе інше блокується ще до відправки: стирання помилок, UDS, довільні CAN-кадри.
+Every command to the adapter first goes through an allowlist in `src/elm327/command_guard.h`. Only adapter setup (`ATZ`, `ATE0`, `ATL0`, `ATS0`, `ATSP0`) and mode 01 reads (`01XX`) are allowed. Everything else is blocked before it is sent: clearing trouble codes, UDS, raw CAN frames.
 
-## Структура
+## Layout
 
 ```
 src/
-  main.cpp            задачі FreeRTOS: опитування OBD2 і малювання екрана
-  elm327/             протокол ELM327 і білий список команд
-  input/              джерела даних: Bluetooth, емулятор для Wokwi, поворотники
-  display/            екран на U8g2, логотип
-lib/can_emulator/     віртуальне авто на програмній CAN-шині
-test/                 юніт-тести
+  main.cpp            FreeRTOS tasks: OBD2 polling and screen drawing
+  elm327/             ELM327 protocol and the command allowlist
+  input/              data sources: Bluetooth, Wokwi emulator, turn signals
+  display/            U8g2 screen, logo
+lib/can_emulator/     virtual car on a software CAN bus
+test/                 unit tests
 ```
 
-## Як долучитися
+## Contributing
 
-Знайшли помилку чи маєте ідею — відкривайте issue або pull request.
+Found a bug or have an idea? Open an issue or a pull request.
 
-1. Зробіть fork і гілку від `main`.
-2. Перевірте, що все збирається і тести проходять:
+1. Fork the repo and create a branch from `main`.
+2. Make sure everything builds and the tests pass:
    ```sh
    pio run -e esp32dev -e wokwi
    pio test -e native
    ```
-   Те саме автоматично перевіряє GitHub Actions у кожному PR.
-3. Якщо додаєте нову команду до адаптера, її треба дозволити в `command_guard.h` і покрити тестом. Команди, які можуть щось записати в машину, не приймаються.
+   GitHub Actions runs the same checks on every PR.
+3. A new adapter command has to be allowed in `command_guard.h` and covered by a test. Commands that can write anything to the car are not accepted.
 
-## Ліцензія
+Changes in the README should go to both `README.md` and `README.uk.md`.
 
-[GPL-3.0](LICENSE): код можна вільно використовувати й змінювати, але похідні проєкти теж мають бути відкритими під GPL-3.0.
+## License
+
+[GPL-3.0](LICENSE): you are free to use and modify the code, but derived projects must also be open source under GPL-3.0.
