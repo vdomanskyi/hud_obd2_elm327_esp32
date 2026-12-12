@@ -1,6 +1,7 @@
 include <common.scad>
 
 part = "all";
+layer = "pcb";
 
 esp_l = 55;
 esp_w = 28.5;
@@ -90,11 +91,59 @@ module lid() {
     }
 }
 
+module esp_mock(layer) {
+    y0 = wall + gap;
+    if (layer == "pcb") translate([esp_x0, y0, esp_z]) cube([esp_l, esp_w, esp_t]);
+    if (layer == "metal") {
+        translate([esp_x0 + esp_l - 25.5 + 6.5, y0 + (esp_w - 18) / 2, esp_z + esp_t]) cube([17, 18, 3]);
+        translate([esp_x0 - 1, y0 + (esp_w - 8) / 2, esp_z + esp_t]) cube([6, 8, 3]);
+        for (y = [y0 + 1.3, y0 + esp_w - 1.3], i = [0 : 18])
+            translate([esp_x0 + 4 + i * 2.54, y, esp_z - 8.5]) cube([0.6, 0.6, 8.5], center = false);
+    }
+    if (layer == "dark") {
+        translate([esp_x0 + esp_l - 25.5, y0 + (esp_w - 18) / 2, esp_z + esp_t]) cube([25.5, 18, 0.8]);
+        for (y = [y0, y0 + esp_w - 2.5])
+            translate([esp_x0 + 3, y, esp_z - 2.5]) cube([19 * 2.54, 2.5, 2.5]);
+        for (y = [y0 + 3, y0 + esp_w - 7]) translate([esp_x0 + 6, y, esp_z + esp_t]) cube([3.5, 4, 1.5]);
+    }
+}
+
+module opto_mock(layer) {
+    y0 = out_w / 2 - opto_w / 2;
+    z = floor_t + opto_under;
+    if (layer == "pcb") translate([opto_x0, y0, z]) cube([opto_l, opto_w, opto_t]);
+    if (layer == "dark") {
+        for (dy = [3, 11]) translate([opto_x0 + 9, y0 + dy, z + opto_t]) cube([6.5, 4.6, 3.5]);
+        translate([opto_x0 + 1, y0 + 4, z + opto_t]) cube([2.5, 12, 8.5]);
+    }
+    if (layer == "blue") translate([opto_x0 + opto_l - 8.5, y0 + 2, z + opto_t]) cube([7.5, 16, 10]);
+    if (layer == "metal")
+        for (dy = [3.5, 11.5]) translate([opto_x0 + 18, y0 + dy, z + opto_t + 0.8]) rotate([0, 90, 0]) cylinder(d = 1.8, h = 6);
+}
+
+module cable_mock() {
+    for (dy = [-1, 1])
+        translate([out_l - wall - 8, out_w / 2 + dy * (cable_d / 2 + 2.5), floor_t + opto_under + opto_t + 6])
+            rotate([0, 90, 0]) cylinder(d = cable_d - 0.5, h = 30);
+}
+
+module parts(layer) {
+    esp_mock(layer);
+    opto_mock(layer);
+    if (layer == "cable") cable_mock();
+}
+
 module assembly() {
     color("dimgray") box();
-    color("lightgray") translate([0, out_w, out_h + lid_t]) rotate([180, 0, 0]) lid();
+    color("seagreen") parts("pcb");
+    color("#222") parts("dark");
+    color("silver") parts("metal");
+    color("royalblue") parts("blue");
+    color("black") parts("cable");
+    color("lightgray", 0.4) translate([0, out_w, out_h + lid_t]) rotate([180, 0, 0]) lid();
 }
 
 if (part == "box") box();
 else if (part == "lid") lid();
 else if (part == "all") assembly();
+else if (part == "parts") parts(layer);
