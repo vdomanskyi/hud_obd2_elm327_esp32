@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="720" height="410" fill="#ffffff"/>
+
+  <rect x="40" y="60" width="200" height="310" rx="10" fill="#1f2937"/>
+  <text x="140" y="92" fill="#ffffff" font-size="18" font-weight="bold" text-anchor="middle">ESP32 DevKit</text>
+  <g fill="#e5e7eb" text-anchor="end">
+    <text x="226" y="134">3V3</text>
+    <text x="226" y="164">GND</text>
+    <text x="226" y="194">GPIO 21 (SDA)</text>
+    <text x="226" y="224">GPIO 22 (SCL)</text>
+    <text x="226" y="274">GPIO 32</text>
+    <text x="226" y="314">GPIO 33</text>
+    <text x="226" y="354">GND</text>
+  </g>
+  <g fill="#9ca3af">
+    <circle cx="240" cy="129" r="5"/>
+    <circle cx="240" cy="159" r="5"/>
+    <circle cx="240" cy="189" r="5"/>
+    <circle cx="240" cy="219" r="5"/>
+    <circle cx="240" cy="269" r="5"/>
+    <circle cx="240" cy="309" r="5"/>
+    <circle cx="240" cy="349" r="5"/>
+  </g>
+
+  <rect x="470" y="40" width="210" height="200" rx="10" fill="#111827"/>
+  <rect x="490" y="60" width="170" height="90" fill="#0b1220" stroke="#374151"/>
+  <text x="575" y="118" fill="#7dd3fc" font-size="40" font-weight="bold" text-anchor="middle">88</text>
+  <text x="575" y="172" fill="#ffffff" font-size="15" font-weight="bold" text-anchor="middle">OLED 128×64 I2C</text>
+  <text x="575" y="192" fill="#9ca3af" font-size="12" text-anchor="middle">SSD1309 (Wokwi: SSD1306)</text>
+  <g fill="#9ca3af">
+    <circle cx="470" cy="129" r="5"/>
+    <circle cx="470" cy="159" r="5"/>
+    <circle cx="470" cy="189" r="5"/>
+    <circle cx="470" cy="219" r="5"/>
+  </g>
+  <g fill="#4b5563" font-size="12" text-anchor="end">
+    <text x="460" y="124">VCC</text>
+    <text x="460" y="154">GND</text>
+    <text x="460" y="184">SDA</text>
+    <text x="460" y="214">SCL</text>
+  </g>
+
+  <g stroke-width="3" fill="none">
+    <path d="M245 129 H465" stroke="#dc2626"/>
+    <path d="M245 159 H465" stroke="#111827"/>
+    <path d="M245 189 H465" stroke="#16a34a"/>
+    <path d="M245 219 H465" stroke="#ca8a04"/>
+    <path d="M245 269 H520" stroke="#ea580c"/>
+    <path d="M245 309 H520" stroke="#ea580c"/>
+    <path d="M600 269 H640 V349 H245" stroke="#111827"/>
+    <path d="M600 309 H640" stroke="#111827"/>
+  </g>
+
+  <g>
+    <rect x="520" y="254" width="80" height="30" rx="6" fill="#facc15"/>
+    <text x="560" y="274" text-anchor="middle" font-size="13">Лівий</text>
+    <rect x="520" y="294" width="80" height="30" rx="6" fill="#facc15"/>
+    <text x="560" y="314" text-anchor="middle" font-size="13">Правий</text>
+  </g>
+  
+  <text x="40" y="396" fill="#6b7280" font-size="12">Поворотник увімкнено, коли пін замкнутий на GND (у машині — через оптопару, у Wokwi — кнопкою).</text>
+</svg>
