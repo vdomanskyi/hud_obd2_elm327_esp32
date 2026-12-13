@@ -69,7 +69,7 @@ pio test -e native
 
 ## Finding turn signals on the CAN bus
 
-A separate `can_sniffer` firmware listens to the CAN bus through the ELM327 and prints every frame to the serial port. It never sends anything to the car. The goal is to find whether the turn signal state is on the bus reachable from the OBD port; if it is, the HUD will not need wires to the turn signals.
+A separate `can_sniffer` firmware listens to the CAN bus through the ELM327 and prints every frame to the serial port. It sends only one standard read-only request (`0100`) at start to detect the protocol, then only listens; nothing it sends can change anything in the car. The goal is to find whether the turn signal state is on the bus reachable from the OBD port; if it is, the HUD will not need wires to the turn signals.
 
 1. Ignition on, ELM327 in the OBD port. Connect the ESP32 to a laptop over USB, with the GX16 plug disconnected.
 2. Flash and log:

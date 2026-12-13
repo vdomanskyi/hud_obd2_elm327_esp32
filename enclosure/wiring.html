@@ -202,6 +202,8 @@ th{background:#f1f5f9}
   <rect x="1256" y="432" width="12" height="26" rx="2" fill="#fff" stroke="#475569" stroke-width="2"/>
   <rect x="1282" y="430" width="12" height="30" rx="2" fill="#fff" stroke="#475569" stroke-width="2"/>
   <text x="1275" y="612" text-anchor="middle" font-size="11" fill="#475569">R: 10к∥10к</text>
+  <path d="M1291 413 L1299 420 L1291 427 Z" fill="#111827"/><path d="M1300 412 V428" stroke="#111827" stroke-width="2.5"/>
+  <text x="1291" y="392" font-size="10" fill="#b91c1c" font-weight="bold">1N5817</text>
 
   <rect x="1305" y="395" width="30" height="200" rx="5" fill="#111827"/>
   <text x="1320" y="495" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 1320 495)">USB-C гніздо</text>
@@ -254,10 +256,10 @@ th{background:#f1f5f9}
   <li><b>Земля (чорний).</b> Пін 2 GX16 → TVS, «−» конденсатора, IN− LM2596 і далі вниз на макетку з оптопарами та GND ESP32. Перевір: 12 В на піни 1–2 GX16 → 5,0 В на OUT LM2596.</li>
   <li><b>Живлення ESP32 (малиновий).</b> OUT+ → пін 5V, OUT− → GND. USB ESP32 у цей час не підключений.</li>
   <li><b>Макетка з оптопарами.</b> Піни 3 і 4 GX16 → аноди (пін 1) PC817. Катоди (пін 2) — на масу. 1N4148 між пінами 1 і 2, смужкою до піна 1. Колектори (пін 4) → GPIO32 і GPIO33, емітери (пін 3) — на масу.</li>
-  <li><b>I2C у коробці.</b> 3V3, GPIO21, GPIO22, GND → дроти гнізда USB-C. Від SDA і SCL до 3V3 по підтяжці: два 10 кОм паралельно (або один 4,7 кОм).</li>
+  <li><b>I2C у коробці.</b> 3V3, GPIO21, GPIO22, GND → дроти гнізда USB-C. 3V3 іде на VBUS гнізда через діод Шотткі 1N5817 або SS14, смужкою до гнізда: тоді помилково ввімкнена зарядка не подасть 5 В на ESP32. Від SDA і SCL до 3V3 (до діода) по підтяжці: два 10 кОм паралельно (або один 4,7 кОм).</li>
   <li><b>Екран.</b> Друге гніздо USB-C → VCC, SDA, SCL, GND екрана. Кольори дротів гнізд мають збігатися з коробкою. Продзвони кабель в обох положеннях штекера.</li>
   <li><b>У машині: живлення.</b> add-a-fuse у запобіжник №3 (ніжка з дротом — у бік навантаження), 2 А у верхнє гніздо. Дріт → пін 1 штекера GX16. Маса з болта кузова → пін 2.</li>
-  <li><b>У машині: поворотники.</b> Posi-Tap на дроти поворотників, одразу біля них резистори 10 кОм у термоусадці → піни 3 і 4 штекера GX16.</li>
+  <li><b>У машині: поворотники.</b> Posi-Tap на дроти поворотників, резистори 10 кОм прямо на виводі Posi-Tap, без голого дроту, у двох шарах термоусадки → піни 3 і 4 штекера GX16. Перевір: при натиснутому гальмі на дроті 0 В.</li>
 </ol>
 </div>
 <div>
@@ -267,7 +269,7 @@ th{background:#f1f5f9}
 <tr><td><span class="sw" style="background:#dc2626"></span>+12 В</td><td>add-a-fuse → GX16 пін 1 → XF050 → TVS, SB560</td></tr>
 <tr><td><span class="sw" style="background:#f97316"></span>+12 В захищені</td><td>SB560 → конденсатор 1000 мкФ → LM2596 IN+</td></tr>
 <tr><td><span class="sw" style="background:#e11d48"></span>+5 В</td><td>LM2596 OUT+ → ESP32 5V</td></tr>
-<tr><td><span class="sw" style="background:#f59e0b"></span>3,3 В</td><td>ESP32 3V3 → підтяжки, USB-C → екран VCC</td></tr>
+<tr><td><span class="sw" style="background:#f59e0b"></span>3,3 В</td><td>ESP32 3V3 → підтяжки, 1N5817 → USB-C → екран VCC (~3,0 В)</td></tr>
 <tr><td><span class="sw" style="background:#111827"></span>Земля</td><td>болт кузова → GX16 пін 2 → TVS, конденсатор, LM2596, оптопари, ESP32, USB-C → екран GND</td></tr>
 <tr><td><span class="sw" style="background:#2563eb"></span>SDA / <span class="sw" style="background:#16a34a"></span>SCL</td><td>GPIO21 / GPIO22 → USB-C → кабель → USB-C → екран</td></tr>
 <tr><td><span class="sw" style="background:#a855f7"></span>Лівий</td><td>дріт поворотника → 10 кОм → GX16 пін 3 → PC817 №1 → GPIO32</td></tr>

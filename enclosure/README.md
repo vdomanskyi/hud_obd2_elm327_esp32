@@ -55,18 +55,18 @@ Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid
 | 1 | M3 × 12 set screw (grub screw, hex socket) | tilt |
 | 4 | M3 × 10 screw | box lid |
 | 1 | GX16 6-pin panel socket and plug | input: 12 V, ground, turn signals |
-| 2 | USB-C female socket on a small 16-pin breakout board (with D+ and D−; the 6-pin ones carry power only) | box output and display input |
+| 2 | Panel-mount USB-C socket with a 4-wire pigtail (VBUS, GND, D+, D−) | box output and display input |
 | 1 | USB-C to USB-C data cable (not a charge-only one) | box to display |
 | 1 | LM2596 (HW-411) converter set to 5.0 V, with the protection parts from the [checklist](../CHECKLIST.md) | power for the ESP32 |
 | — | 3M VHB tape or 2 countersunk self-tapping screws ≤ 3.5 mm | base and box to the dashboard |
 
 The M3 screws and the set screw cut their own thread in the plastic.
 
-The USB-C cable does not carry USB here: VBUS and GND carry 3.3 V from the ESP32 `3V3` pin, D+ and D− carry SDA and SCL of the display. Never plug either end into a computer or a charger. Remove the 5.1 kΩ CC resistors on both boards, add 4.7 kΩ pull-ups from SDA and SCL to 3V3 in the box and keep the cable at most 0.5 m.
+The USB-C cable does not carry USB here: VBUS and GND carry 3.3 V from the ESP32 `3V3` pin, D+ and D− carry SDA and SCL of the display. Never plug either end into a computer or a charger. In the box, put a 1N5817 or SS14 Schottky between 3V3 and the VBUS wire, band towards the socket, so a charger plugged in by mistake cannot push 5 V into the ESP32; add pull-ups of about 5 kΩ from SDA and SCL to 3V3 and keep the cable at most 0.5 m.
 
 ## Assembly
 
-1. Solder four short wires from the display pins to a USB-C socket board: VCC → VBUS, GND → GND, SDA → D+, SCL → D−. Do the same in the box from the ESP32 (3V3, GND, SDA, SCL) to the other socket board. Put the display board in the cover between the low ribs, socket towards the back wall: it comes out at the slot in the middle of the back wall. There is 5 mm of room behind the display PCB, no Dupont connectors.
+1. Solder the four pigtail wires of a USB-C socket to the display pins: VCC → VBUS, GND → GND, SDA → D+, SCL → D−. Do the same in the box from the ESP32 (3V3 through the diode, GND, SDA, SCL) to the other socket. The openings are still sized for a small socket board and will be adapted to the panel sockets once they are measured. Put the display board in the cover between the low ribs, socket towards the back wall: it comes out at the slot in the middle of the back wall. There is 5 mm of room behind the display PCB, no Dupont connectors.
 2. Put the display in the housing, glass down. Hook the front tongue of the cover into the housing and press the back edge until it clicks in: its pins press the PCB in place.
 3. Screw the M3 × 12 set screw into the small hole at the back edge, right above the hinge and 18 mm to the right of the USB slot, from the top, with a 1.5 mm hex key, until its end just shows at the bottom.
 4. Stick the base to the dashboard (VHB tape or two screws).

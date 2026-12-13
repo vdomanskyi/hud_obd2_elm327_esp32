@@ -12,7 +12,7 @@ CanSniffer sniffer(bt.stream(), Serial, command_guard::isAllowedForSniffing);
 void setup() {
     Serial.begin(115200);
     bt.begin();
-    Serial.println("# CAN sniffer: listen only, nothing is sent to the car");
+    Serial.println("# CAN sniffer: listen only, after one read-only 0100 request at start");
 }
 
 void loop() {
