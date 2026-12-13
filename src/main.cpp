@@ -1,3 +1,5 @@
+#ifndef CAN_SNIFFER
+
 #include <Arduino.h>
 
 #include "display/screen.h"
@@ -74,3 +76,5 @@ void setup() {
 void loop() {
     vTaskDelay(pdMS_TO_TICKS(1000));
 }
+
+#endif
