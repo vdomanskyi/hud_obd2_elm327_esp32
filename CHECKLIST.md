@@ -62,6 +62,20 @@ The main rule: the device must not affect the car in any way. It never writes to
 
 ## 3. Installation
 
+**Power through an add-a-fuse tap**
+
+The tap goes into the cabin fuse box in place of one of the car's fuses and powers both the original circuit and the HUD wire, each through its own fuse.
+
+- [ ] **Find the fuse box.** On a 2007 FX35 the cabin fuse box is under the dashboard on the driver's side, behind a lower cover. The exact location and layout are in the owner's manual, in the fuse section. It also shows the fuse type (mini or low-profile mini); buy the tap for that type.
+- [ ] **Pick an ACC circuit:** powered only with the ignition on. Usually the cigarette lighter or power socket fuse (CIG / ACC / SOCKET) or the audio fuse works. Check with a multimeter: 0 V with the ignition off, 12 V in ACC or ON. In some cars the socket is always powered; then it does not fit.
+- [ ] **Do not use** the fuses of the airbags, ABS, engine control unit, headlights or wipers.
+- [ ] **Put it in the right way round.** Pull the fuse, switch to ACC and find the slot contact with 12 V with a multimeter: that is the supply side, the other contact goes to the load. Insert the tap so that the leg next to the wire goes into the load contact (the one with 0 V). Then the supply goes through both fuses and each protects its own circuit. The other way round, the HUD wire is protected only by the car's 10–20 A fuse instead of its own 2 A one.
+- [ ] Lower slot of the tap: the original fuse; upper slot: 2 A for the HUD.
+- [ ] **Ground:** under the nearest body or dashboard frame bolt, cleaned to bare metal. Not under an airbag bolt.
+- [ ] **Check:** 0 V on the wire with the ignition off, 12 V with it on. The original circuit (e.g. the cigarette lighter) works as before.
+
+**General**
+
 - [ ] The fuse is as close to the tap point as possible, no more than 10–15 cm away.
 - [ ] The 10 kΩ resistor sits at the tap point in heat shrink, not in the box. That way a short anywhere in the wire to the box does not touch the turn signal circuit.
 - [ ] Wires are secured away from the pedals, the steering column and moving parts.
