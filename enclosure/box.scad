@@ -39,17 +39,16 @@ usbc_plug = [12.5, 7];
 usbc_recess = 1.4;
 
 mu_hole = [12, 8.5];
+mu_plug = [11, 8];
 
+bay_l = 13;
 sh_t = 2;
-sh_gap = 11.4;
-sh_travel = 20;
-fl_l = 24;
-fl_t = 1.6;
-lip_w = 1.5;
-lip_h = 1.2;
-lfl_l = 16;
-lfl_t = 2.4;
+sh_x = -11.4;
+sh_len = 24;
+sh_travel = 13;
 sh_clear = 0.25;
+sh_groove = 1.2;
+shelf_t = 2;
 
 col_gap = 2;
 floor_t = 2;
@@ -80,11 +79,10 @@ usbc_z = floor_t + usbc_lift + usbc_t + usbc_sock[1] / 2;
 mu_z = esp_z + esp_t + 1.5;
 gx_y = b_c;
 
-sh_x = -(sh_gap + sh_t);
-sh_y0 = a_c - 6.5 - sh_travel - 2;
-sh_y1 = gx_y + 12.5;
-sh_top = out_h + lid_t - lfl_t + 1;
-sh_tab = [28, 4, 0.8];
+shelf_z = usbc_z + usbc_plug[1] / 2 + 0.4;
+sh_y0 = a_c - mu_hole[0] / 2 - 0.5;
+sh_z0 = shelf_z + shelf_t - sh_groove;
+sh_h = out_h + sh_groove - sh_z0;
 
 boss_pos = [
     for (x = [10, out_l - 10], y = [-boss_d / 2 + 1, out_w + boss_d / 2 - 1]) [x, y]
@@ -120,14 +118,16 @@ module saddle() {
 module box() {
     difference() {
         union() {
-            rounded_box([out_l, out_w, out_h], 3);
+            translate([-bay_l, 0, 0]) rounded_box([out_l + bay_l, out_w, out_h], 3);
             for (p = boss_pos) translate([p[0], p[1], 0]) cylinder(d = boss_d, h = out_h);
             translate([out_l - 1, out_w / 2 - 9, 0]) cube([ear_l + 1, 18, 3]);
-            translate([-fl_l, 0, 0]) cube([fl_l + 1, out_w, fl_t]);
-            for (x = [-(sh_gap - sh_clear), sh_x - sh_clear - lip_w])
-                translate([x, 0, fl_t]) cube([lip_w, out_w, lip_h]);
         }
         translate([wall, wall, floor_t]) cube([in_l, in_w, in_h + 1]);
+        difference() {
+            translate([-bay_l - 1, wall, floor_t]) cube([bay_l + 1, in_w, in_h + 1]);
+            translate([-bay_l - 1, 0, shelf_z]) cube([bay_l + 2, sh_y0 + sh_len, shelf_t]);
+        }
+        translate([sh_x - sh_clear, sh_y0 - sh_clear, shelf_z + shelf_t - sh_groove]) cube([sh_t + 2 * sh_clear, sh_len + 1, 3]);
         translate([-1, a_c, usbc_z]) rotate([0, 90, 0]) {
             slot(usbc_sock, wall + 2);
             slot(usbc_plug, usbc_recess + 1);
@@ -137,7 +137,7 @@ module box() {
         for (i = [0 : 3])
             translate([esp_x0 + 14 + i * 9, -1, floor_t + 4]) cube([3, out_w + 2, esp_under - 6]);
         for (p = boss_pos) translate([p[0], p[1], floor_t]) cylinder(d = m3_tap, h = out_h);
-        for (x = [-fl_l + 4, out_l + ear_l / 2])
+        for (x = [-5, out_l + ear_l / 2])
             translate([x, out_w / 2, -1]) cylinder(d = 4.4, h = 5);
     }
     for (y = [wall, wall + col_a - esp_foot])
@@ -154,8 +154,7 @@ module lid() {
     difference() {
         union() {
             outline(lid_t);
-            translate([-lfl_l, 0, 0]) cube([lfl_l + 1, out_w, lid_t]);
-            translate([-lfl_l, 0, 0]) cube([lfl_l, out_w, lfl_t]);
+            translate([-bay_l, 0, 0]) rounded_box([bay_l + 6, out_w, lid_t], 3);
             translate([wall + gap, wall + gap, lid_t]) difference() {
                 cube([in_l - 2 * gap, in_w - 2 * gap, 3]);
                 translate([1.6, 1.6, -1]) cube([in_l - 2 * gap - 3.2, in_w - 2 * gap - 3.2, 5]);
@@ -167,9 +166,8 @@ module lid() {
         }
         for (p = boss_pos) translate([p[0], p[1], -1]) cylinder(d = m3_clear, h = lid_t + 2);
         translate([wall, out_w - gx_y - gx_nut / 2 - 1, lid_t]) cube([4, gx_nut + 2, 4]);
-        translate([sh_x - sh_clear, -1, lfl_t - 1.2]) cube([sh_t + 2 * sh_clear, out_w + 2, 2]);
-        translate([sh_x - sh_clear, out_w - (sh_tab[0] + sh_tab[1] + sh_travel + 0.3), lfl_t - 2.2])
-            cube([sh_t + 2 * sh_clear, sh_tab[1] + sh_travel + 0.6, 1.01]);
+        translate([sh_x - sh_clear, out_w - (sh_y0 + sh_len + sh_travel + sh_clear), lid_t - sh_groove])
+            cube([sh_t + 2 * sh_clear, sh_len + sh_travel + 2 * sh_clear, sh_groove + 1]);
         for (i = [0 : 5])
             translate([esp_x0 + 8 + i * 7, out_w - a_c - 8, -1]) cube([2.5, 16, lid_t + 2]);
         for (i = [0 : 4])
@@ -178,14 +176,9 @@ module lid() {
 }
 
 module shutter() {
-    difference() {
-        union() {
-            translate([0, sh_y0, fl_t]) cube([sh_t, sh_y1 - sh_y0, sh_top - fl_t]);
-            translate([0, sh_tab[0], sh_top - 0.01]) cube([sh_t, sh_tab[1], sh_tab[2]]);
-        }
-        translate([-1, a_c - 6.5 - sh_travel, usbc_z - 4]) cube([sh_t + 2, 13 + sh_travel, 8]);
-        translate([-1, a_c - 6.5 - sh_travel, mu_z - 4.5]) cube([sh_t + 2, 13, 9]);
-        translate([-1, gx_y, gx_z]) rotate([0, 90, 0]) cylinder(d = 21, h = sh_t + 2);
+    translate([0, sh_y0, sh_z0]) {
+        cube([sh_t, sh_len, sh_h - 0.3]);
+        for (y = [sh_len / 2 - 4, sh_len / 2 + 3]) translate([-0.8, y, 2]) cube([0.81, 1, sh_h - 4.5]);
     }
 }
 
@@ -244,7 +237,7 @@ module power_mock(layer) {
     if (layer == "cable") {
         translate([-25, a_c, usbc_z]) rotate([0, 90, 0]) slot([usbc_plug[0] - 0.5, usbc_plug[1] - 0.5], 25 + usbc_recess - 0.2);
         if (mode == "car") translate([-34, gx_y, gx_z]) rotate([0, 90, 0]) cylinder(d = 19, h = 25);
-        if (mode == "flash") translate([-40, a_c, mu_z]) rotate([0, 90, 0]) slot([10.5, 7], 40.2);
+        if (mode == "flash") translate([-40, a_c, mu_z]) rotate([0, 90, 0]) slot([mu_plug[0] - 0.5, mu_plug[1] - 1], 40.2);
     }
 }
 
@@ -271,4 +264,4 @@ if (part == "box") box();
 else if (part == "lid") lid();
 else if (part == "all") assembly();
 else if (part == "parts") parts(layer);
-else if (part == "shutter") rotate([0, -90, 0]) translate([0, -sh_y0, -fl_t]) shutter();
+else if (part == "shutter") rotate([0, -90, 0]) translate([0, -sh_y0, -sh_z0]) shutter();

@@ -44,9 +44,9 @@ Parts: `display.scad` → `housing`, `cover`, `base`; `box.scad` → `box`, `lid
 | `display_housing.stl` | 66 × 51 × 12 |
 | `display_cover.stl` | 63 × 40 × 7 |
 | `display_base.stl` | 66 × 51 × 11 |
-| `box.stl` | 147 × 72 × 25 |
-| `lid.stl` | 127 × 72 × 19 |
-| `shutter.stl` | 68.5 × 24.4 × 2 |
+| `box.stl` | 136 × 72 × 25 |
+| `lid.stl` | 124 × 72 × 19 |
+| `shutter.stl` | 24 × 13.4 × 2.8 |
 
 ## Hardware
 
@@ -74,7 +74,7 @@ The USB-C cable does not carry USB here: VBUS and GND carry 3.3 V from the ESP32
 6. Turn the set screw from the top to set the angle: deeper in raises the front edge, from flat to about 25°. One turn of the key is about 6°. Its end rests on the base, so the housing cannot drop. Nothing sticks out of the box.
 7. The box has two columns. Left: the USB-C socket board in a low cradle on the floor, socket in the hole of the end wall; above it the ESP32 with its pins down on the end supports, its micro-USB facing the same end wall; then the optocoupler board on its corner supports. Right: the GX16 socket in the round hole of the same end wall (nut inside, the lid rim has a notch for it), then the PTC fuse, the TVS and the Schottky diode, then the 1000 µF capacitor lying in two saddles, then the LM2596 in its cradle. A drop of hot glue holds the cradled parts. The lid presses the ESP32 and the optocoupler board.
 8. GX16 pins: 1 — +12 V (after the fuse), 2 — ground, 3 — left turn signal, 4 — right turn signal, 5 and 6 spare. Set the converter to 5 V before connecting the ESP32.
-9. Shutter: put `shutter.stl` into the groove between the bottom flange and the lid flange at the connector end before screwing on the lid; its small tab rides in a pocket of the lid flange. Slid one way it leaves the GX16 open and covers the ESP32 micro-USB (in the car); slid the other way it opens the micro-USB and covers the GX16 (flashing from a laptop). So the car's 12 V and the laptop can never be plugged in at the same time. The display USB-C stays open in both positions.
+9. Shutter: the connector end of the box is a 13 mm deep open bay, and `shutter.stl` lives inside it, nothing sticks out. Before screwing on the lid, stand the shutter with its ribs facing out in the groove of the small shelf between the display USB-C and the ESP32 micro-USB; the lid holds its top edge in a matching groove. The ends of the grooves are the stops. Pushed toward the box side it covers the micro-USB and leaves GX16 free (in the car); pushed toward the middle it covers GX16 and opens the micro-USB (flashing from a laptop). So the car's 12 V and the laptop can never be plugged in at the same time. The display USB-C under the shelf stays open in both positions.
 
 The full wiring diagram, with the wires grouped and the assembly order, is in [`wiring.html`](wiring.html) (open the file in a browser; it is in Ukrainian).
 
