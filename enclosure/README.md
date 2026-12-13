@@ -74,4 +74,6 @@ The USB-C cable does not carry USB here: VBUS and GND carry 3.3 V from the ESP32
 7. The box has two columns. Left: the USB-C socket board in a low cradle on the floor, socket in the hole of the end wall; above it the ESP32 with its pins down on the end supports; then the optocoupler board on its corner supports. Right: the LM2596 in its cradle, then the 1000 µF capacitor lying in two saddles. A drop of hot glue holds the cradled parts. The PTC fuse, the TVS and the Schottky diode are wired in the free space near the GX16. The GX16 socket goes into the round hole of the other end wall, its nut inside; the lid rim has a notch for it. The lid presses the ESP32 and the optocoupler board.
 8. GX16 pins: 1 — +12 V (after the fuse), 2 — ground, 3 — left turn signal, 4 — right turn signal, 5 and 6 spare. Set the converter to 5 V before connecting the ESP32.
 
+The full wiring diagram, with the wires grouped and the assembly order, is in [`wiring.html`](wiring.html) (open the file in a browser; it is in Ukrainian).
+
 Before installing in the car, go through the [checklist](../CHECKLIST.md): the display must not block the view or sit in an airbag zone.

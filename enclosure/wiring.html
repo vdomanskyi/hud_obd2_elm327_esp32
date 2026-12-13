@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>HUD FX35: схема підключення</title>
+<style>
+body{margin:0;padding:20px 24px 40px;font-family:-apple-system,Helvetica,Arial,sans-serif;background:#f8fafc;color:#1f2937}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#6b7280;margin:0 0 14px}
+svg{background:#fff;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,.08);max-width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 8px;font-size:14px}
+.legend span{display:inline-block;width:28px;height:5px;border-radius:3px;vertical-align:middle;margin-right:7px}
+.cols{display:flex;gap:28px;flex-wrap:wrap}
+.cols>div{flex:1 1 520px}
+h2{font-size:17px;margin:18px 0 8px}
+ol{padding-left:22px;margin:0}
+ol li{margin:0 0 9px;line-height:1.45}
+.warn{background:#fef2f2;border-left:4px solid #dc2626;padding:10px 14px;border-radius:6px;margin:8px 0;line-height:1.45}
+.note{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 14px;border-radius:6px;margin:8px 0;line-height:1.45}
+table{border-collapse:collapse;font-size:14px;width:100%}
+td,th{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+.sw{display:inline-block;width:18px;height:5px;border-radius:2px;vertical-align:middle;margin-right:6px}
+</style></head><body>
+<h1>HUD для Infiniti FX35: схема підключення</h1>
+<p class="sub">Зліва направо: машина → роз'єм GX16 → коробка з електронікою → кабель USB-C → екран. Цифри в кружечках — порядок збирання (список під схемою).</p>
+
+<svg viewBox="0 0 1610 900" width="1610" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <g id="dot"><circle r="4.5" fill="#111827"/></g>
+  </defs>
+
+  <rect x="15" y="40" width="310" height="840" rx="12" fill="#fef2f2"/>
+  <text x="30" y="68" font-size="17" font-weight="bold">Машина</text>
+  <rect x="340" y="40" width="120" height="840" rx="12" fill="#f1f5f9"/>
+  <text x="400" y="68" font-size="17" font-weight="bold" text-anchor="middle">GX16</text>
+  <rect x="475" y="40" width="860" height="840" rx="12" fill="#f0fdf4"/>
+  <text x="490" y="68" font-size="17" font-weight="bold">Коробка електроніки</text>
+  <rect x="1395" y="40" width="200" height="840" rx="12" fill="#eff6ff"/>
+  <text x="1410" y="68" font-size="17" font-weight="bold">Корпус екрана</text>
+
+  <g stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M305 160 H375" stroke="#dc2626"/>
+    <path d="M430 160 H510" stroke="#dc2626"/>
+    <path d="M590 160 H700" stroke="#dc2626"/>
+    <path d="M640 160 V215" stroke="#dc2626"/>
+    <path d="M790 160 H905" stroke="#f97316"/>
+    <path d="M840 160 V215" stroke="#f97316"/>
+    <path d="M1070 160 H1110" stroke="#e11d48"/>
+
+    <path d="M305 330 H375" stroke="#111827"/>
+    <path d="M430 330 H885" stroke="#111827"/>
+    <path d="M640 265 V330" stroke="#111827"/>
+    <path d="M840 265 V330" stroke="#111827"/>
+    <path d="M905 280 H885 V330" stroke="#111827"/>
+    <path d="M1070 280 H1110" stroke="#111827"/>
+    <path d="M490 330 V820 H1110" stroke="#111827"/>
+    <path d="M660 660 H545 V820" stroke="#111827"/>
+    <path d="M660 760 H545" stroke="#111827"/>
+    <path d="M750 660 H790 V820" stroke="#111827"/>
+    <path d="M750 760 H790" stroke="#111827"/>
+
+    <path d="M175 620 H205" stroke="#a855f7"/>
+    <path d="M265 620 H375" stroke="#a855f7"/>
+    <path d="M430 620 H660" stroke="#a855f7"/>
+    <path d="M750 620 H1110" stroke="#a855f7" stroke-dasharray="10 6"/>
+    <path d="M175 720 H205" stroke="#06b6d4"/>
+    <path d="M265 720 H375" stroke="#06b6d4"/>
+    <path d="M430 720 H660" stroke="#06b6d4"/>
+    <path d="M750 720 H1110" stroke="#06b6d4" stroke-dasharray="10 6"/>
+
+    <path d="M1240 420 H1305" stroke="#f59e0b"/>
+    <path d="M1240 470 H1305" stroke="#2563eb"/>
+    <path d="M1240 520 H1305" stroke="#16a34a"/>
+    <path d="M1240 570 H1305" stroke="#111827"/>
+    <path d="M1335 420 H1400" stroke="#f59e0b"/>
+    <path d="M1335 470 H1400" stroke="#2563eb"/>
+    <path d="M1335 520 H1400" stroke="#16a34a"/>
+    <path d="M1335 570 H1400" stroke="#111827"/>
+    <path d="M1430 420 H1470" stroke="#f59e0b"/>
+    <path d="M1430 470 H1470" stroke="#2563eb"/>
+    <path d="M1430 520 H1470" stroke="#16a34a"/>
+    <path d="M1430 570 H1470" stroke="#111827"/>
+  </g>
+
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M620 620 V628 M620 652 V660"/>
+    <path d="M620 720 V728 M620 752 V760"/>
+    <path d="M1262 420 V432 M1262 458 V470"/>
+    <path d="M1288 420 V430 M1288 460 V520"/>
+  </g>
+
+  <g>
+    <use href="#dot" x="640" y="160"/><use href="#dot" x="840" y="160"/>
+    <use href="#dot" x="640" y="330"/><use href="#dot" x="840" y="330"/><use href="#dot" x="885" y="330"/>
+    <use href="#dot" x="490" y="330"/><use href="#dot" x="545" y="820"/><use href="#dot" x="790" y="820"/>
+    <use href="#dot" x="545" y="760"/><use href="#dot" x="790" y="760"/>
+    <use href="#dot" x="620" y="620"/><use href="#dot" x="620" y="660"/>
+    <use href="#dot" x="620" y="720"/><use href="#dot" x="620" y="760"/>
+    <use href="#dot" x="1262" y="420"/><use href="#dot" x="1262" y="470"/>
+    <use href="#dot" x="1288" y="420"/><use href="#dot" x="1288" y="520"/>
+  </g>
+
+  <rect x="35" y="95" width="270" height="110" rx="8" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+  <text x="50" y="120" font-weight="bold">Салонний блок запобіжників</text>
+  <text x="50" y="142">№3 задня розетка (ACC, 15 А)</text>
+  <text x="50" y="162">add-a-fuse: штатний + 2 А для HUD</text>
+  <text x="50" y="184" fill="#6b7280" font-size="12">ніжка з дротом → бік навантаження</text>
+
+  <rect x="35" y="290" width="270" height="80" rx="8" fill="#fff" stroke="#fca5a5" stroke-width="2"/>
+  <text x="50" y="318" font-weight="bold">Болт кузова (маса)</text>
+  <text x="50" y="340" fill="#6b7280" font-size="12">зачистити до металу,</text>
+  <text x="50" y="356" fill="#6b7280" font-size="12">не болт подушки безпеки</text>
+
+  <rect x="35" y="590" width="140" height="60" rx="8" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="105" y="615" text-anchor="middle" font-weight="bold">Лівий</text>
+  <text x="105" y="635" text-anchor="middle">поворотник</text>
+  <rect x="35" y="690" width="140" height="60" rx="8" fill="#fff" stroke="#67e8f9" stroke-width="2"/>
+  <text x="105" y="715" text-anchor="middle" font-weight="bold">Правий</text>
+  <text x="105" y="735" text-anchor="middle">поворотник</text>
+  <rect x="205" y="609" width="60" height="22" rx="3" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <text x="235" y="600" text-anchor="middle" font-size="12">10 кОм</text>
+  <rect x="205" y="709" width="60" height="22" rx="3" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <text x="235" y="700" text-anchor="middle" font-size="12">10 кОм</text>
+  <text x="35" y="785" font-size="12" fill="#6b7280">Posi-Tap + резистор 10 кОм</text>
+  <text x="35" y="801" font-size="12" fill="#6b7280">одразу біля точки підключення,</text>
+  <text x="35" y="817" font-size="12" fill="#6b7280">у термоусадці</text>
+
+  <rect x="375" y="120" width="55" height="710" rx="12" fill="#94a3b8"/>
+  <g font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">
+    <circle cx="402" cy="160" r="12" fill="#334155"/><text x="402" y="164">1</text>
+    <circle cx="402" cy="330" r="12" fill="#334155"/><text x="402" y="334">2</text>
+    <circle cx="402" cy="620" r="12" fill="#334155"/><text x="402" y="624">3</text>
+    <circle cx="402" cy="720" r="12" fill="#334155"/><text x="402" y="724">4</text>
+    <circle cx="402" cy="780" r="10" fill="#64748b"/><text x="402" y="784">5</text>
+    <circle cx="402" cy="808" r="10" fill="#64748b"/><text x="402" y="812">6</text>
+  </g>
+  <text x="402" y="196" text-anchor="middle" font-size="11">+12 В</text>
+  <text x="402" y="366" text-anchor="middle" font-size="11">маса</text>
+  <text x="402" y="656" text-anchor="middle" font-size="11">лів.</text>
+  <text x="402" y="756" text-anchor="middle" font-size="11">прав.</text>
+  <text x="402" y="850" text-anchor="middle" font-size="11">5, 6 вільні</text>
+
+  <rect x="510" y="140" width="80" height="40" rx="6" fill="#fde68a" stroke="#ca8a04"/>
+  <text x="550" y="158" text-anchor="middle" font-weight="bold">XF050</text>
+  <text x="550" y="174" text-anchor="middle" font-size="11">0,5 А</text>
+  <rect x="605" y="215" width="70" height="50" rx="6" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="640" y="237" text-anchor="middle" font-size="12" font-weight="bold">1.5KE18CA</text>
+  <text x="640" y="254" text-anchor="middle" font-size="11">TVS</text>
+  <rect x="700" y="140" width="90" height="40" rx="6" fill="#374151"/>
+  <rect x="776" y="140" width="7" height="40" fill="#e5e7eb"/>
+  <text x="737" y="165" text-anchor="middle" fill="#fff" font-weight="bold">SB560</text>
+  <text x="745" y="200" text-anchor="middle" font-size="11" fill="#6b7280">смужка → до LM2596</text>
+  <rect x="805" y="215" width="70" height="50" rx="6" fill="#1f2937"/>
+  <text x="840" y="237" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">1000 мкФ</text>
+  <text x="840" y="254" text-anchor="middle" fill="#fff" font-size="11">50 В</text>
+  <text x="852" y="210" font-size="14" font-weight="bold">+</text>
+
+  <rect x="905" y="115" width="165" height="200" rx="8" fill="#1e3a8a"/>
+  <text x="987" y="145" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">LM2596</text>
+  <text x="987" y="164" text-anchor="middle" fill="#bfdbfe" font-size="12">HW-411</text>
+  <text x="987" y="215" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">→ 5,0 В</text>
+  <text x="987" y="236" text-anchor="middle" fill="#bfdbfe" font-size="11">виставити до</text>
+  <text x="987" y="251" text-anchor="middle" fill="#bfdbfe" font-size="11">підключення ESP32</text>
+  <g fill="#fff" font-size="11">
+    <text x="912" y="182">IN+</text><text x="912" y="276">IN−</text>
+    <text x="1063" y="182" text-anchor="end">OUT+</text><text x="1063" y="276" text-anchor="end">OUT−</text>
+  </g>
+
+  <rect x="520" y="575" width="360" height="215" rx="8" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="890" y="600" font-size="12" fill="#15803d" font-weight="bold">Макетка</text>
+  <text x="890" y="615" font-size="12" fill="#15803d" font-weight="bold">з оптопарами</text>
+  <rect x="660" y="605" width="90" height="70" rx="5" fill="#111827"/>
+  <text x="705" y="645" text-anchor="middle" fill="#fff" font-weight="bold">PC817</text>
+  <rect x="660" y="705" width="90" height="70" rx="5" fill="#111827"/>
+  <text x="705" y="745" text-anchor="middle" fill="#fff" font-weight="bold">PC817</text>
+  <g font-size="10" fill="#475569">
+    <text x="666" y="617">1</text><text x="666" y="671">2</text><text x="738" y="617">4</text><text x="738" y="671">3</text>
+    <text x="666" y="717">1</text><text x="666" y="771">2</text><text x="738" y="717">4</text><text x="738" y="771">3</text>
+  </g>
+  <rect x="614" y="628" width="12" height="24" rx="3" fill="#fb923c"/><rect x="614" y="628" width="12" height="5" fill="#111827"/>
+  <rect x="614" y="728" width="12" height="24" rx="3" fill="#fb923c"/><rect x="614" y="728" width="12" height="5" fill="#111827"/>
+  <text x="606" y="645" text-anchor="end" font-size="11">1N4148</text>
+  <text x="606" y="745" text-anchor="end" font-size="11">1N4148</text>
+  <text x="770" y="610" font-size="11" fill="#6b7280">колектор</text>
+  <text x="757" y="680" font-size="11" fill="#6b7280">емітер</text>
+
+  <rect x="1110" y="115" width="130" height="725" rx="10" fill="#1f2937"/>
+  <text x="1175" y="148" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">ESP32</text>
+  <text x="1175" y="166" text-anchor="middle" fill="#9ca3af" font-size="12">DevKit</text>
+  <g fill="#e5e7eb" font-size="12">
+    <text x="1118" y="178">5V</text>
+    <text x="1118" y="268">GND</text>
+    <text x="1118" y="608">GPIO32</text>
+    <text x="1118" y="708">GPIO33</text>
+    <text x="1118" y="808">GND</text>
+    <text x="1232" y="408" text-anchor="end">3V3</text>
+    <text x="1232" y="458" text-anchor="end">GPIO21</text>
+    <text x="1232" y="508" text-anchor="end">GPIO22</text>
+    <text x="1232" y="558" text-anchor="end">GND</text>
+  </g>
+  <text x="1175" y="370" text-anchor="middle" fill="#fca5a5" font-size="11">micro-USB лише</text>
+  <text x="1175" y="385" text-anchor="middle" fill="#fca5a5" font-size="11">без GX16!</text>
+
+  <rect x="1256" y="432" width="12" height="26" rx="2" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <rect x="1282" y="430" width="12" height="30" rx="2" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <text x="1275" y="612" text-anchor="middle" font-size="11" fill="#475569">R: 10к∥10к</text>
+
+  <rect x="1305" y="395" width="30" height="200" rx="5" fill="#111827"/>
+  <text x="1320" y="495" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 1320 495)">USB-C гніздо</text>
+  <rect x="1338" y="405" width="59" height="180" rx="6" fill="#cbd5e1" opacity="0.45"/>
+  <text x="1367" y="612" text-anchor="middle" font-size="11" fill="#475569">кабель</text>
+  <text x="1367" y="627" text-anchor="middle" font-size="11" fill="#475569">≤ 0,5 м</text>
+  <rect x="1400" y="395" width="30" height="200" rx="5" fill="#111827"/>
+  <text x="1415" y="495" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 1415 495)">USB-C гніздо</text>
+
+  <rect x="1470" y="300" width="115" height="320" rx="10" fill="#111827"/>
+  <rect x="1480" y="312" width="95" height="56" fill="#0b1220" stroke="#374151"/>
+  <text x="1527" y="352" text-anchor="middle" fill="#7dd3fc" font-size="30" font-weight="bold">88</text>
+  <text x="1527" y="388" text-anchor="middle" fill="#fff" font-size="11">SSD1309 2,42"</text>
+  <g fill="#e5e7eb" font-size="12">
+    <text x="1478" y="424">VCC</text><text x="1478" y="474">SDA</text><text x="1478" y="524">SCL</text><text x="1478" y="574">GND</text>
+  </g>
+
+  <g font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">
+    <circle cx="282" cy="108" r="14" fill="#0f766e"/><text x="282" y="113">8</text>
+    <circle cx="550" cy="112" r="14" fill="#0f766e"/><text x="550" y="117">2</text>
+    <circle cx="987" cy="96" r="14" fill="#0f766e"/><text x="987" y="101">1</text>
+    <circle cx="1090" cy="140" r="14" fill="#0f766e"/><text x="1090" y="145">4</text>
+    <circle cx="700" cy="560" r="14" fill="#0f766e"/><text x="700" y="565">5</text>
+    <circle cx="1275" cy="385" r="14" fill="#0f766e"/><text x="1275" y="390">6</text>
+    <circle cx="1527" cy="285" r="14" fill="#0f766e"/><text x="1527" y="290">7</text>
+    <circle cx="282" cy="570" r="14" fill="#0f766e"/><text x="282" y="575">9</text>
+    <circle cx="402" cy="100" r="14" fill="#0f766e"/><text x="402" y="105">3</text>
+  </g>
+</svg>
+
+<div class="legend">
+  <div><span style="background:#dc2626"></span>+12 В від машини (до захисту)</div>
+  <div><span style="background:#f97316"></span>+12 В після захисту</div>
+  <div><span style="background:#e11d48"></span>+5 В</div>
+  <div><span style="background:#f59e0b"></span>3,3 В</div>
+  <div><span style="background:#111827"></span>Земля (маса)</div>
+  <div><span style="background:#2563eb"></span>SDA</div>
+  <div><span style="background:#16a34a"></span>SCL</div>
+  <div><span style="background:#a855f7"></span>Лівий поворот</div>
+  <div><span style="background:#06b6d4"></span>Правий поворот</div>
+  <div><span style="background:repeating-linear-gradient(90deg,#a855f7 0 8px,transparent 8px 12px)"></span>Вихід оптопари → GPIO</div>
+</div>
+
+<div class="cols">
+<div>
+<h2>Порядок збирання</h2>
+<ol>
+  <li><b>LM2596 на столі.</b> Подай 12 В від блока живлення на IN+/IN−, викрути підстроювальний резистор до 5,0 В на OUT+/OUT−. Зафіксуй краплею лаку.</li>
+  <li><b>Ланцюг захисту (червоний → помаранчевий).</b> Пін 1 GX16 → XF050 → вузол TVS → SB560 (смужка в бік LM2596) → «+» конденсатора 1000 мкФ → IN+ LM2596. TVS і «−» конденсатора — на масу.</li>
+  <li><b>Земля (чорний).</b> Пін 2 GX16 → TVS, «−» конденсатора, IN− LM2596 і далі вниз на макетку з оптопарами та GND ESP32. Перевір: 12 В на піни 1–2 GX16 → 5,0 В на OUT LM2596.</li>
+  <li><b>Живлення ESP32 (малиновий).</b> OUT+ → пін 5V, OUT− → GND. USB ESP32 у цей час не підключений.</li>
+  <li><b>Макетка з оптопарами.</b> Піни 3 і 4 GX16 → аноди (пін 1) PC817. Катоди (пін 2) — на масу. 1N4148 між пінами 1 і 2, смужкою до піна 1. Колектори (пін 4) → GPIO32 і GPIO33, емітери (пін 3) — на масу.</li>
+  <li><b>I2C у коробці.</b> 3V3, GPIO21, GPIO22, GND → дроти гнізда USB-C. Від SDA і SCL до 3V3 по підтяжці: два 10 кОм паралельно (або один 4,7 кОм).</li>
+  <li><b>Екран.</b> Друге гніздо USB-C → VCC, SDA, SCL, GND екрана. Кольори дротів гнізд мають збігатися з коробкою. Продзвони кабель в обох положеннях штекера.</li>
+  <li><b>У машині: живлення.</b> add-a-fuse у запобіжник №3 (ніжка з дротом — у бік навантаження), 2 А у верхнє гніздо. Дріт → пін 1 штекера GX16. Маса з болта кузова → пін 2.</li>
+  <li><b>У машині: поворотники.</b> Posi-Tap на дроти поворотників, одразу біля них резистори 10 кОм у термоусадці → піни 3 і 4 штекера GX16.</li>
+</ol>
+</div>
+<div>
+<h2>Дроти за групами</h2>
+<table>
+<tr><th>Група</th><th>Звідки → куди</th></tr>
+<tr><td><span class="sw" style="background:#dc2626"></span>+12 В</td><td>add-a-fuse → GX16 пін 1 → XF050 → TVS, SB560</td></tr>
+<tr><td><span class="sw" style="background:#f97316"></span>+12 В захищені</td><td>SB560 → конденсатор 1000 мкФ → LM2596 IN+</td></tr>
+<tr><td><span class="sw" style="background:#e11d48"></span>+5 В</td><td>LM2596 OUT+ → ESP32 5V</td></tr>
+<tr><td><span class="sw" style="background:#f59e0b"></span>3,3 В</td><td>ESP32 3V3 → підтяжки, USB-C → екран VCC</td></tr>
+<tr><td><span class="sw" style="background:#111827"></span>Земля</td><td>болт кузова → GX16 пін 2 → TVS, конденсатор, LM2596, оптопари, ESP32, USB-C → екран GND</td></tr>
+<tr><td><span class="sw" style="background:#2563eb"></span>SDA / <span class="sw" style="background:#16a34a"></span>SCL</td><td>GPIO21 / GPIO22 → USB-C → кабель → USB-C → екран</td></tr>
+<tr><td><span class="sw" style="background:#a855f7"></span>Лівий</td><td>дріт поворотника → 10 кОм → GX16 пін 3 → PC817 №1 → GPIO32</td></tr>
+<tr><td><span class="sw" style="background:#06b6d4"></span>Правий</td><td>дріт поворотника → 10 кОм → GX16 пін 4 → PC817 №2 → GPIO33</td></tr>
+</table>
+<h2>Важливо</h2>
+<div class="warn"><b>Не вмикай micro-USB ESP32, коли підключено GX16</b> — зійдуться 5 В LM2596 і комп'ютера. Прошивай з від'єднаним штекером.</div>
+<div class="warn"><b>Гнізда USB-C ніколи не вмикай у зарядку чи комп'ютер</b> — 5 В спалять ESP32 й екран.</div>
+<div class="note">GX16 підключай і від'єднуй лише з вимкненим запалюванням. Кольори дротів у гнізд USB-C (червоний, чорний, білий, синій) перевір продзвоном, перш ніж паяти.</div>
+</div>
+</div>
+</body></html>
