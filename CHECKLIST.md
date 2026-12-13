@@ -2,7 +2,7 @@
 
 **English** | [Українська](CHECKLIST.uk.md)
 
-The main rule: the device must not affect the car in any way. It never writes to CAN, never drains the battery, never connects electrically to the turn signal circuits and never gets in the driver's way.
+The main rule: the device must not affect the car in any way. It never writes to CAN, never drains the battery, connects to the turn signal circuits only through a 10 kΩ resistor and an optocoupler and never gets in the driver's way.
 
 ## 1. Parts
 
@@ -20,19 +20,19 @@ The main rule: the device must not affect the car in any way. It never writes to
 
 | # | Part | Why |
 |---|---|---|
-| 1 | Add-a-fuse tap on an ACC circuit with a 2 A fuse | power only with the ignition on, the car's own circuit stays protected |
+| 1 | Add-a-fuse tap on an ACC circuit with a 2 A fuse | power only with the ignition on, the car's own circuit stays protected. Check the fuse type in the FX35 fuse box (mini or low-profile mini) and put the tap in the right way round: the added fuse must be on the load side |
 | 2 | XF050 resettable fuse (marked X72 XF050: 0.5 A, 72 V), in series | cuts off a short inside the box |
-| 3 | Schottky diode SS34 or 1N5822, in series | reverse polarity protection |
-| 4 | TVS diode 1.5KE18CA, from + to ground | clamps voltage spikes of the car's wiring |
-| 5 | Capacitor 1000 µF 50 V, from + to ground, observe polarity | smooths dips when the engine cranks |
+| 3 | TVS diode 1.5KE18CA, from + to ground, before the Schottky | clamps voltage spikes of the car's wiring; it is bidirectional, so it also takes a reverse spike, and the PTC limits the current through it |
+| 4 | Schottky diode SS34 or 1N5822, in series | reverse polarity protection |
+| 5 | Capacitor 1000 µF 50 V, 105 °C, from + to ground, observe polarity | smooths short dips and noise. It will not keep the device on while cranking: ACC is cut then, so the device restarts after the engine starts, which is normal |
 | 6 | LM2596 module (HW-411), set to 5.0 V | the main 12 → 5 V converter; the chip takes up to 40 V, the board's input capacitor (220 µF 35 V) up to 35 V |
 | 7 | ESP32 `5V` pin | consumer; the display gets 3.3 V from the ESP32 `3V3` pin |
 
-- [ ] **Set the LM2596 to 5.0 V with a multimeter before connecting the ESP32.** Out of the box it may give any voltage up to the input voltage.
+- [ ] **Set the LM2596 to 5.0 V with a multimeter before connecting the ESP32.** Out of the box it may give any voltage up to the input voltage. Do it on the bench, then fix the trimmer with a drop of varnish or nail polish so vibration does not turn it. Optional: a 5 V TVS (SMBJ5.0A) or a 5.6 V zener from the 5 V output to ground, in case the converter fails.
 - [ ] **The small converter with the 1.8–12 V pads is a spare.** It usually takes at most about 24 V at the input, and the 1.5KE18CA clamps a strong spike only down to about 25 V, so there is no margin. Use it instead of the LM2596 only if the seller's specs say at least 28 V input; then close only the `5V` pad.
-- [ ] **The LM2596 board (about 43 × 21 × 14 mm) does not fit under the ESP32 in the current [box](enclosure/README.md)**, which has room for a converter of about 22 × 17 mm. The box will need to be redone for it.
 - [ ] **The display is powered from the ESP32 `3V3` pin, not from 5 V.** The display module pulls SDA and SCL up to its own VCC; at 5 V that voltage would reach the ESP32 pins, which take at most 3.3 V.
 - [ ] **Do not power anything from the B1205S-2W directly from the car.** It accepts only 10.8–13.2 V, and a running engine gives 13.8–14.8 V. It is not needed in this circuit.
+- [ ] **Never plug USB into the ESP32 while the box is on car power.** The 5 V of the converter and of the computer would meet. Flash it with the GX16 plug disconnected.
 - [ ] Ground of the ESP32 is the car's ground through the converter, like with any USB charger. Electrical isolation is needed only for the turn signals, see below.
 
 **Turn signals: through optocouplers only**
@@ -45,7 +45,9 @@ The main rule: the device must not affect the car in any way. It never writes to
 **Connectors and wires**
 - [ ] **GX16 6-pin socket and plug** on the box: 1 — +12 V, 2 — ground, 3 — left turn signal, 4 — right turn signal, 5 and 6 spare. GX connectors are not made for plugging under power: plug and unplug only with the ignition off.
 - [ ] **2 USB-C socket boards, 16-pin** (with D+ and D−), one in the box and one in the display. The 6-pin ones carry power only.
-- [ ] **USB-C to USB-C data cable**, as short as possible. It carries 3.3 V and I2C, not USB: never plug its ends into a computer or a charger.
+- [ ] **USB-C to USB-C data cable**, at most 0.5 m. It carries 3.3 V and I2C, not USB: never plug its ends into a computer or a charger.
+- [ ] **Remove the two 5.1 kΩ resistors on the CC pins of both USB-C boards** (or never solder them in), so that a charger or a computer plugged in by mistake does not switch its VBUS on.
+- [ ] **I2C pull-ups 4.7 kΩ** (2.2–4.7 kΩ) from SDA and SCL to `3V3` on the box side, for the longer wire. The firmware runs the bus at 100 kHz.
 - [ ] 0.5 mm² wire, heat shrink, cable ties.
 - [ ] Taps that do not cut the wire, like Posi-Tap. No twisted joints and no "scotch lock" T-connectors that cut the strands.
 - [ ] The printed [enclosure](enclosure/README.md) for the display and the box.
