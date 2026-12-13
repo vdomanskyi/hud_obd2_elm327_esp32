@@ -26,10 +26,12 @@ The main rule: the device must not affect the car in any way. It never writes to
 | 4 | TVS diode 1.5KE18CA, from + to ground | clamps voltage spikes of the car's wiring |
 | 5 | Capacitor 1000 µF 50 V, from + to ground, observe polarity | smooths dips when the engine cranks |
 | 6 | LM2596 module (HW-411), set to 5.0 V | the main 12 → 5 V converter, input up to 40 V |
-| 7 | ESP32 `5V` pin and VBUS of the display cable | consumers |
+| 7 | ESP32 `5V` pin | consumer; the display gets 3.3 V from the ESP32 `3V3` pin |
 
 - [ ] **Set the LM2596 to 5.0 V with a multimeter before connecting the ESP32.** Out of the box it may give any voltage up to the input voltage.
-- [ ] **The small converter with the 1.8–12 V pads is a spare.** It usually takes at most about 24 V at the input, which is too close to car spikes. If you use it instead of the LM2596, close only the `5V` pad and keep the TVS diode in front of it.
+- [ ] **The small converter with the 1.8–12 V pads is a spare.** It usually takes at most about 24 V at the input, and the 1.5KE18CA clamps a strong spike only down to about 25 V, so there is no margin. Use it instead of the LM2596 only if the seller's specs say at least 28 V input; then close only the `5V` pad.
+- [ ] **The LM2596 board (about 43 × 21 × 14 mm) does not fit under the ESP32 in the current [box](enclosure/README.md)**, which has room for a converter of about 22 × 17 mm. The box will need to be redone for it.
+- [ ] **The display is powered from the ESP32 `3V3` pin, not from 5 V.** The display module pulls SDA and SCL up to its own VCC; at 5 V that voltage would reach the ESP32 pins, which take at most 3.3 V.
 - [ ] **Do not power anything from the B1205S-2W directly from the car.** It accepts only 10.8–13.2 V, and a running engine gives 13.8–14.8 V. It is not needed in this circuit.
 - [ ] Ground of the ESP32 is the car's ground through the converter, like with any USB charger. Electrical isolation is needed only for the turn signals, see below.
 
@@ -37,12 +39,13 @@ The main rule: the device must not affect the car in any way. It never writes to
 - [ ] **2 optocouplers PC817.** The turn signal wire must never connect to the ESP32 directly.
 - [ ] **2 resistors 10 kΩ** (brown, black, orange, gold) in series with the optocoupler LED. At 14.4 V that is about 1.3 mA: enough for the PC817 to pull the GPIO down against the internal pull-up, and the turn signal circuit does not notice it. The 820 Ω resistors (grey, red, brown, gold) are not needed here: at 14.4 V they would get hot.
 - [ ] **2 diodes 1N4148** in reverse parallel with the optocoupler LED, against reverse voltage. Optional, but cheap.
+- [ ] **Optocoupler input:** turn signal wire → 10 kΩ → LED anode, LED cathode → car ground (GX16 pin 2).
 - [ ] **Optocoupler output:** collector to GPIO 32 or 33, emitter to the ESP32 GND. The internal pull-up is already enabled in the code.
 
 **Connectors and wires**
-- [ ] **GX16 6-pin socket and plug** on the box: 1 — +12 V, 2 — ground, 3 — left turn signal, 4 — right turn signal, 5 and 6 spare.
+- [ ] **GX16 6-pin socket and plug** on the box: 1 — +12 V, 2 — ground, 3 — left turn signal, 4 — right turn signal, 5 and 6 spare. GX connectors are not made for plugging under power: plug and unplug only with the ignition off.
 - [ ] **2 USB-C socket boards, 16-pin** (with D+ and D−), one in the box and one in the display. The 6-pin ones carry power only.
-- [ ] **USB-C to USB-C data cable**, as short as possible. It carries 5 V and I2C, not USB: never plug its ends into a computer or a charger.
+- [ ] **USB-C to USB-C data cable**, as short as possible. It carries 3.3 V and I2C, not USB: never plug its ends into a computer or a charger.
 - [ ] 0.5 mm² wire, heat shrink, cable ties.
 - [ ] Taps that do not cut the wire, like Posi-Tap. No twisted joints and no "scotch lock" T-connectors that cut the strands.
 - [ ] The printed [enclosure](enclosure/README.md) for the display and the box.
