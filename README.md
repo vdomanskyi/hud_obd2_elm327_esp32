@@ -81,7 +81,7 @@ A separate `can_sniffer` firmware listens to the CAN bus through the ELM327 and 
 4. Press `a` to listen to all IDs, or `f` and three hex digits (for example `f35D`) to listen to one candidate ID. Then, about 10 s each: `n` with nothing on, `l` with the left turn signal on, `n`, `r` with the right one, `n`, `h` with the hazard lights.
 5. Analyse the log:
    ```sh
-   python3 tools/can_sniffer/analyze.py can_log.txt
+   python3 lib/can_sniffer/analyze.py can_log.txt
    ```
    It lists the IDs, the bits that blink like a turn signal and the bits that change only with the left, right or hazard lights on.
 
@@ -99,9 +99,9 @@ src/
   elm327/             ELM327 protocol and the command allowlist
   input/              data sources: Bluetooth, Wokwi emulator, turn signals
   display/            U8g2 screen, logo
-  sniffer/            CAN sniffer firmware (env can_sniffer)
+  sniffer/            entry point of the can_sniffer firmware
 lib/can_emulator/     virtual car on a software CAN bus
-tools/can_sniffer/    analysis of the sniffer log
+lib/can_sniffer/      CAN sniffer and the log analysis script
 enclosure/            3D-printable enclosure (OpenSCAD + STL)
 test/                 unit tests
 ```

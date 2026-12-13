@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find turn signal bits in a CAN sniffer log.
 
-Usage: python3 tools/can_sniffer/analyze.py can_log.txt
+Usage: python3 lib/can_sniffer/analyze.py can_log.txt
 """
 
 import bisect
