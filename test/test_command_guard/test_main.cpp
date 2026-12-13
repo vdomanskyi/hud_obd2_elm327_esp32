@@ -57,8 +57,41 @@ void test_blocks_malformed() {
     TEST_ASSERT_FALSE(isAllowed("atz"));
 }
 
+void test_sniffer_allows_listen_only() {
+    using command_guard::isAllowedForSniffing;
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATZ"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("0100"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATS1"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATH1"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATCSM1"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATMA"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATAR"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATDPN"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATCRA35A"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATCF500"));
+    TEST_ASSERT_TRUE(isAllowedForSniffing("ATCM700"));
+}
+
+void test_sniffer_blocks_writes() {
+    using command_guard::isAllowedForSniffing;
+    TEST_ASSERT_FALSE(isAllowedForSniffing(nullptr));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("ATSH7E0"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("ATCSM0"));   // вимкнути тихий режим
+    TEST_ASSERT_FALSE(isAllowedForSniffing("0400"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("2EF190AA"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("ATMA\r04"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("ATCRA7E"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("ATCRA7E80"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("ATCRA7e8"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("ATCF1FFFFFFF"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("ATPP0CSV00"));
+    TEST_ASSERT_FALSE(isAllowedForSniffing("STPX H:7E0, D:2E"));
+}
+
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(test_sniffer_allows_listen_only);
+    RUN_TEST(test_sniffer_blocks_writes);
     RUN_TEST(test_allows_adapter_setup);
     RUN_TEST(test_allows_mode_01_reads);
     RUN_TEST(test_blocks_writes_and_control);

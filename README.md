@@ -67,9 +67,29 @@ Tests run on your computer, no board needed:
 pio test -e native
 ```
 
+## Finding turn signals on the CAN bus
+
+A separate `can_sniffer` firmware listens to the CAN bus through the ELM327 and prints every frame to the serial port. It never sends anything to the car. The goal is to find whether the turn signal state is on the bus reachable from the OBD port; if it is, the HUD will not need wires to the turn signals.
+
+1. Ignition on, ELM327 in the OBD port. Connect the ESP32 to a laptop over USB, with the GX16 plug disconnected.
+2. Flash and log:
+   ```sh
+   pio run -e can_sniffer -t upload
+   pio device monitor -e can_sniffer | tee can_log.txt
+   ```
+3. Switch the hazard lights on and press `s`: the sniffer listens to IDs 000–7FF in 8 parts of 20 s each (about 3 minutes).
+4. Press `a` to listen to all IDs, or `f` and three hex digits (for example `f35D`) to listen to one candidate ID. Then, about 10 s each: `n` with nothing on, `l` with the left turn signal on, `n`, `r` with the right one, `n`, `h` with the hazard lights.
+5. Analyse the log:
+   ```sh
+   python3 tools/can_sniffer/analyze.py can_log.txt
+   ```
+   It lists the IDs, the bits that blink like a turn signal and the bits that change only with the left, right or hazard lights on.
+
+Cheap adapters print `BUFFER FULL` on a busy bus. Then use `s` or `f` instead of `a`. If nothing is found, the turn signal state does not reach the OBD port, and the turn signals stay on wires.
+
 ## Protection against writing to the car
 
-Every command to the adapter first goes through an allowlist in `src/elm327/command_guard.h`. Only adapter setup (`ATZ`, `ATE0`, `ATL0`, `ATS0`, `ATSP0`) and mode 01 reads (`01XX`) are allowed. Everything else is blocked before it is sent: clearing trouble codes, UDS, raw CAN frames.
+Every command to the adapter first goes through an allowlist in `src/elm327/command_guard.h`. Only adapter setup (`ATZ`, `ATE0`, `ATL0`, `ATS0`, `ATSP0`) and mode 01 reads (`01XX`) are allowed. Everything else is blocked before it is sent: clearing trouble codes, UDS, raw CAN frames. The `can_sniffer` firmware has its own list, `isAllowedForSniffing`: on top of that it allows only listening (`ATMA`, `ATH1`, `ATS1`, `ATCSM1`, `ATDPN`) and receive filters (`ATAR`, `ATCRA`, `ATCF`, `ATCM` with a 3-digit ID). Commands that would send frames, such as `ATSH` or `ATCSM0`, stay blocked.
 
 ## Layout
 
@@ -79,7 +99,9 @@ src/
   elm327/             ELM327 protocol and the command allowlist
   input/              data sources: Bluetooth, Wokwi emulator, turn signals
   display/            U8g2 screen, logo
+  sniffer/            CAN sniffer firmware (env can_sniffer)
 lib/can_emulator/     virtual car on a software CAN bus
+tools/can_sniffer/    analysis of the sniffer log
 enclosure/            3D-printable enclosure (OpenSCAD + STL)
 test/                 unit tests
 ```

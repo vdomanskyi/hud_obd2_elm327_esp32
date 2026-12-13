@@ -18,5 +18,5 @@ jobs:
           path: ~/.platformio
           key: pio-${{ hashFiles('platformio.ini') }}
       - run: pip install platformio
-      - run: pio run -e esp32dev -e wokwi
+      - run: pio run -e esp32dev -e wokwi -e can_sniffer
       - run: pio test -e native
