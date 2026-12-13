@@ -5,6 +5,7 @@
 #include <cstdio>
 
 void U8g2Screen::begin() {
+    display_.setBusClock(100000);
     display_.begin();
 }
 
