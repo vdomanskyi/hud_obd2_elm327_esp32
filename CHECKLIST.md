@@ -21,11 +21,11 @@ The main rule: the device must not affect the car in any way. It never writes to
 | # | Part | Why |
 |---|---|---|
 | 1 | Add-a-fuse tap on an ACC circuit with a 2 A fuse | power only with the ignition on, the car's own circuit stays protected |
-| 2 | XF050 resettable fuse (0.5 A), in series | cuts off a short inside the box; check its rating is at least 30 V |
+| 2 | XF050 resettable fuse (marked X72 XF050: 0.5 A, 72 V), in series | cuts off a short inside the box |
 | 3 | Schottky diode SS34 or 1N5822, in series | reverse polarity protection |
 | 4 | TVS diode 1.5KE18CA, from + to ground | clamps voltage spikes of the car's wiring |
 | 5 | Capacitor 1000 µF 50 V, from + to ground, observe polarity | smooths dips when the engine cranks |
-| 6 | LM2596 module (HW-411), set to 5.0 V | the main 12 → 5 V converter, input up to 40 V |
+| 6 | LM2596 module (HW-411), set to 5.0 V | the main 12 → 5 V converter; the chip takes up to 40 V, the board's input capacitor (220 µF 35 V) up to 35 V |
 | 7 | ESP32 `5V` pin | consumer; the display gets 3.3 V from the ESP32 `3V3` pin |
 
 - [ ] **Set the LM2596 to 5.0 V with a multimeter before connecting the ESP32.** Out of the box it may give any voltage up to the input voltage.
