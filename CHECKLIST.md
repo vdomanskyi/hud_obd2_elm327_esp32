@@ -4,6 +4,8 @@
 
 The main rule: the device must not affect the car in any way. It sends only standard read-only OBD2 requests (Mode 01) and nothing that changes anything in the car, never drains the battery, connects to the turn signal circuits only through a 10 kΩ resistor and an optocoupler and never gets in the driver's way.
 
+Diagrams (in Ukrainian, open in a browser): [full wiring](enclosure/wiring.html), [breadboard layout](enclosure/board.html), [breadboard layout without turn signals](enclosure/board_no_turns.html).
+
 ## 1. Parts
 
 **Board and display**
@@ -26,7 +28,7 @@ The main rule: the device must not affect the car in any way. It sends only stan
 | 4 | Schottky diode SB560 (5 A, 60 V), in series, band towards the LM2596 | reverse polarity protection |
 | 5 | Capacitor 1000 µF 50 V, 105 °C, from + to ground, observe polarity | smooths short dips and noise. It will not keep the device on while cranking: ACC is cut then, so the device restarts after the engine starts, which is normal |
 | 6 | LM2596 module (HW-411), set to 5.0 V | the main 12 → 5 V converter; the chip takes up to 40 V, the board's input capacitor (220 µF 35 V) up to 35 V |
-| 7 | ESP32 `5V` pin | consumer; the display gets 3.3 V from the ESP32 `3V3` pin |
+| 7 | ESP32 `5V` pin (`VIN` on the 30-pin DevKit V1) | consumer; the display gets 3.3 V from the ESP32 `3V3` pin |
 
 - [ ] **Set the LM2596 to 5.0 V with a multimeter before connecting the ESP32.** Out of the box it may give any voltage up to the input voltage. Do it on the bench, then fix the trimmer with a drop of varnish or nail polish so vibration does not turn it. Optional: a 5 V TVS (SMBJ5.0A) or a 5.6 V zener from the 5 V output to ground, in case the converter fails.
 - [ ] **The small converter with the 1.8–12 V pads is a spare.** It usually takes at most about 24 V at the input, and the 1.5KE18CA clamps a strong spike only down to about 25 V, so there is no margin. Use it instead of the LM2596 only if the seller's specs say at least 28 V input; then close only the `5V` pad.
